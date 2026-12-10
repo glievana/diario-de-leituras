@@ -247,6 +247,33 @@ nav.bot .plus svg{width:26px;height:26px}
 .ab .acts{margin-top:10px}.ab .acts .btn{flex:1 1 120px;min-height:40px;padding:0 12px;font-size:14px}
 .qc{margin:20px 0 0;padding:4px 0 16px;border-bottom:1px dashed var(--line);text-align:center}
 .qc .q{margin-top:6px}
+/* hoje */
+.today-q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0 4px}
+.today-q .btn[aria-pressed=false]{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.today-q .btn.no[aria-pressed=true]{background:var(--sand);color:#fff}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.cal-h .hand{margin:0;font-size:clamp(34px,9vw,46px)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.cal .wd{text-align:center;font:700 12px Nunito;color:var(--muted)}
+.dy{aspect-ratio:1;border-radius:50%;border:1.5px dashed var(--line);background:var(--card);font:700 15px Nunito;color:var(--ink);padding:0;display:grid;place-items:center}
+.dy.yes{background:var(--terra);border:1.5px solid var(--terra);color:#fff}
+.dy.no{background:var(--blush);border:1.5px solid var(--blush);color:var(--muted);text-decoration:line-through}
+.dy.now{box-shadow:0 0 0 2px var(--sheet),0 0 0 4px var(--coral)}
+.dy[disabled]{opacity:.35}
+.leg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--muted);margin-top:12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+/* humor, empréstimos */
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.moods button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:6px 2px;display:grid;justify-items:center;gap:1px;font:600 11px Nunito;color:var(--muted);min-height:58px}
+.moods button span{font-size:24px;line-height:1.1}
+.moods button[aria-pressed=true]{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 14%,var(--card));color:var(--ink)}
+.ln{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:10px}
+.ln .lnc{border:0;background:none;padding:0}.ln .lnc img,.ln .lnc .ph{width:54px;aspect-ratio:2/3;object-fit:cover;border-radius:4px}
+.ln b{display:block;font:600 15px/1.25 Quicksand}
+.ln.back{opacity:.6}
+.yn{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700}
+.yn button{min-height:34px;min-width:52px;border-radius:99px;border:1.5px solid var(--line);background:var(--sheet);font:700 13px Nunito}
+.yn button[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#fff}
 .qc figcaption{font-size:14px;color:var(--muted)}.qc .link{min-height:32px;color:color-mix(in srgb,var(--bc) 70%,var(--ink))}
 .login{max-width:460px;margin:8vh auto 0}
 .login .links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:16px}
@@ -285,8 +312,8 @@ body.out nav.bot{display:none}
 <script src="supabase.js"></script>
 <main class="wrap" id="app"><div class="loading"><div class="spin" style="margin:0 auto 12px"></div>Abrindo seu diário…</div></main>
 <nav class="bot" id="nav" aria-label="Seções">
+  <button data-act="nav" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 14.5 2 2 4-4"/></svg>Hoje</button>
   <button data-act="nav" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h4v15M10 19V8h4v11M14 19V5l4 1-2 13M3 19h18"/></svg>Estante</button>
-  <button data-act="nav" data-v="month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Meses</button>
   <button data-act="nav" data-v="add" aria-label="Adicionar livro"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button data-act="nav" data-v="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .6-4.5 4 1.3 6L12 16.2 6.6 19.2l1.3-6-4.5-4 6-.6z"/></svg>Desafios</button>
   <button data-act="nav" data-v="tbr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>Quero ler</button>
@@ -316,7 +343,10 @@ const SPARK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2
 const CROWN='<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 34 6 10l14 12 12-18 12 18 14-12-4 24z"/><circle cx="6" cy="9" r="2.5"/><circle cx="32" cy="4" r="2.5"/><circle cx="58" cy="9" r="2.5"/></svg>';
 
 const now=new Date();
-let st={view:'home',year:now.getFullYear(),month:now.getMonth()+1,book:null,ch:'bingo',bt:'best',bingoEdit:false};
+let st={view:'today',year:now.getFullYear(),month:now.getMonth()+1,book:null,ch:'bingo',bt:'best',bingoEdit:false,dy:now.getFullYear(),dm:now.getMonth()+1,py:null};
+const MOODS=[['amei','🥰','Amei'],['ri','😂','Ri muito'],['chorei','😭','Chorei'],['chocada','😱','Chocada'],['raiva','😡','Com raiva'],['pensativa','🤔','Pensativa'],['paz','😌','Em paz'],['tedio','😴','Entediada']];
+const moodOf=k=>MOODS.find(x=>x[0]===k);
+let finMood='';
 let tbrRes=null,tbrBusy=false,tbrQ='';
 let books=[],S={},draft=null,mode='local',ready=false,note='',lastKey='';
 let sb=null,uid=null,userEmail='',authMode='login',authBusy=false,authMsg='',authErr='',gbRes=null,gbBusy=false,bk=null,dict=null,busy=false;
@@ -496,6 +526,8 @@ async function importBackup(file,onp){let d;try{d=JSON.parse(await file.text())}
   for(let i=0;i<out.length;i+=50){const rows=out.slice(i,i+50).map(c=>({id:c.id,user_id:uid,data:c,updated_at:new Date().toISOString()}));const{error}=await sb.from('books').upsert(rows);if(error)throw error}
   out.forEach(c=>{const i=books.findIndex(x=>x.id===c.id);if(i<0)books.push(c);else books[i]=c});
   if(d.S&&typeof d.S==='object')for(const k of['goal','bingo','alpha','best','battle']){if(d.S[k]&&typeof d.S[k]==='object')S[k]={...(S[k]||{}),...d.S[k]}}
+  if(d.S&&d.S.daily&&typeof d.S.daily==='object'&&!Array.isArray(d.S.daily)){const D={...dailyMap()};for(const[k,v]of Object.entries(d.S.daily))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&(v===0||v===1)&&!(k in D))D[k]=v;S.daily=D}
+  if(d.S&&Array.isArray(d.S.loans)){const have=new Set(loanList().map(x=>x.id));S.loans=[...loanList(),...d.S.loans.filter(x=>x&&typeof x==='object'&&x.title&&!have.has(x.id)).map(x=>({...x,id:typeof x.id==='string'&&/^[\w.-]{1,80}$/.test(x.id)?x.id:gen(),bookId:typeof x.bookId==='string'&&byId(x.bookId)?x.bookId:null}))]}
   if(d.S&&Array.isArray(d.S.tbr)){const have=new Set(tbrList().map(x=>normT(x.title)));S.tbr=[...tbrList(),...d.S.tbr.filter(x=>x&&typeof x==='object'&&x.title&&!have.has(normT(x.title))).map(x=>({...x,id:typeof x.id==='string'&&/^[\w.-]{1,80}$/.test(x.id)?x.id:gen()}))]}
   saveS();return out.length}
 
@@ -519,7 +551,7 @@ function vHome(){const B=yb(),R=B.filter(isRead),goal=+gs('goal')||50,lendo=book
 <div class="st"><b>${R.length}</b><span>livros lidos</span></div><div class="st"><b>${pages.toLocaleString('pt-BR')}</b><span>páginas</span></div>
 <div class="st"><b>${avg?avg.toFixed(1).replace('.',','):'–'}</b><span>média de estrelas</span></div><div class="st"><b style="font-size:19px">${esc(g?g[0]:'–')}</b><span>gênero do ano</span></div>
 ${wide(fav,'Favorito até agora',starsH(fav&&fav.rating))}${wide(fast,'Leitura mais rápida',fast?dias(daysOf(fast)):'')}${wide(big,'O maior do ano',big?num(big.pages)+' páginas':'')}
-${au&&au[1]>1?`<div class="st"><b style="font-size:19px">${esc(au[0])}</b><span>autor mais lido (${au[1]} livros)</span></div>`:''}${B.filter(b=>b.status==='abandonado').length?`<div class="st"><b>${B.filter(b=>b.status==='abandonado').length}</b><span>abandonados</span></div>`:''}</div>`}
+${daysRead(st.year+'-')?`<div class="st"><b>${daysRead(st.year+'-')}</b><span>dias de leitura anotados</span></div>`:''}${au&&au[1]>1?`<div class="st"><b style="font-size:19px">${esc(au[0])}</b><span>autor mais lido (${au[1]} livros)</span></div>`:''}${B.filter(b=>b.status==='abandonado').length?`<div class="st"><b>${B.filter(b=>b.status==='abandonado').length}</b><span>abandonados</span></div>`:''}</div>`}
   const months=MES.map((m,i)=>{const mb=B.filter(b=>+b.month===i+1);return `<button class="mt" data-act="month" data-m="${i+1}"><span class="lab">${m}</span><div class="minis">${mb.slice(0,3).map(mini).join('')||'<div class="none"></div>'}</div><small>${mb.length?mb.length+(mb.length>1?' livros':' livro'):'nenhum ainda'}</small></button>`}).join('');
   return `<section class="sheet">${hdr()}
 ${note?`<p class="banner" style="margin-top:14px">${esc(note)}</p>`:''}
@@ -554,6 +586,7 @@ ${lendo?`<p><span class="badge lendo">Lendo${dn?' · dia '+dn:''}</span></p>`:b.
 ${b.synopsis?`<h2 class="hl">Resumo:</h2><p class="txt">${esc(b.synopsis)}</p>`:''}</div>
 <div><h2 class="hl">Minha experiência:</h2>${b.experience?`<p class="txt">${esc(b.experience)}</p>`:`<p class="txt muted">Ainda não escrevi nada aqui.</p>`}
 ${ab&&b.stopWhy?`<h2 class="hl">Por que parei:</h2><p class="txt">${esc(b.stopWhy)}</p>`:''}
+<h2 class="hl">Humor do livro:</h2><p class="small muted" style="margin:0">${moodOf(b.mood)?`Durante a leitura me senti: <b>${moodOf(b.mood)[1]} ${moodOf(b.mood)[2].toLowerCase()}</b>`:'Como você mais se sentiu lendo este livro?'}</p>${moodPick(b.mood,'bmood')}
 ${first?`<div class="first-img">${shaped(first)}</div>`:''}</div></div>
 ${(b.quotes||[]).map(q=>`<blockquote class="q">“${esc(q)}”</blockquote>`).join('')}
 ${rest.length?`<div class="gal">${rest.map(shaped).join('')}</div>`:''}
@@ -683,6 +716,46 @@ function stopSheet(b){openSheet('Abandonei este livro',`<div class="f"><p class=
 <label>Parei na página<input type="number" id="stop-page" inputmode="numeric" value="${esc(num(b.stopPage)||'')}"></label>
 <label>Por que parei<textarea id="stop-why" placeholder="Não me prendeu, não era o momento…">${esc(b.stopWhy||'')}</textarea></label>
 <button class="btn" data-act="abandyes" data-id="${esc(b.id)}">Guardar</button></div>`)}
+/* leitura diária */
+function dailyMap(){return S.daily&&typeof S.daily==='object'&&!Array.isArray(S.daily)?S.daily:{}}
+function setDay(k,v){const D={...dailyMap()};if(v===null)delete D[k];else D[k]=v;S.daily=D;saveS()}
+function daysRead(prefix){return Object.entries(dailyMap()).filter(([k,v])=>v===1&&k.startsWith(prefix)).length}
+function streak(){const D=dailyMap();const d=new Date();if(D[isoD(d)]!==1)d.setDate(d.getDate()-1);let n=0;while(D[isoD(d)]===1){n++;d.setDate(d.getDate()-1)}return n}
+function vToday(){const y=st.dy,m=st.dm,D=dailyMap(),t=today(),tv=D[t],nd=new Date(y,m,0).getDate(),off=new Date(y,m-1,1).getDay();
+  let cells=['D','S','T','Q','Q','S','S'].map(x=>`<span class="wd">${x}</span>`).join('')+'<span></span>'.repeat(off);
+  for(let d=1;d<=nd;d++){const k=`${y}-${pad(m)}-${pad(d)}`,v=D[k];cells+=`<button class="dy ${v===1?'yes':v===0?'no':''} ${k===t?'now':''}" data-act="day" data-k="${k}" ${k>t?'disabled':''} aria-label="Dia ${d}: ${v===1?'li':v===0?'não li':'sem marcação'}">${d}</button>`}
+  const mon=`${y}-${pad(m)}-`,nm=daysRead(mon),ny=daysRead(y+'-'),sk=streak(),lendo=books.filter(b=>b.status==='lendo');
+  const passed=(y===now.getFullYear()&&m===now.getMonth()+1)?now.getDate():(new Date(y,m-1,1)>now?0:nd);
+  return `<section class="sheet"><div class="blob"></div><p class="kicker">minha leitura de</p><h1 class="disp">Hoje</h1>
+<p class="muted" style="margin:6px 0 0">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p>
+<div class="today-q"><button class="btn" data-act="todayset" data-v="1" aria-pressed="${tv===1}">📖 Li hoje</button><button class="btn no" data-act="todayset" data-v="0" aria-pressed="${tv===0}">Hoje não li</button></div>
+${sk>1?`<p class="small" style="text-align:center;margin:8px 0 0"><b>${sk} dias seguidos</b> lendo. Que fase!</p>`:''}
+${lendo.length?`<h2 class="h2">Lendo agora</h2><div class="reading">${lendo.map(b=>`<button class="rc" data-act="book" data-id="${esc(b.id)}">${cover(b)}<div><b>${esc(b.title)}</b><small class="muted">${b.start?'desde '+br(b.start)+' · dia '+dayN(b):esc(b.author)}</small></div></button>`).join('')}</div>`:''}</section>
+<section class="sheet gridp"><div class="cal-h"><button class="ib" data-act="dstep" data-d="-1" aria-label="Mês anterior">‹</button><div style="text-align:center"><p class="kicker" style="font-size:24px">dias de</p><h2 class="hand">${MES[m-1]}</h2><span class="muted small">${y}</span></div><button class="ib" data-act="dstep" data-d="1" aria-label="Próximo mês">›</button></div>
+<div class="cal">${cells}</div>
+<div class="leg"><span><i style="background:var(--terra)"></i>li</span><span><i style="background:var(--blush)"></i>não li</span><span>toque no dia para marcar</span></div>
+<div class="stats" style="margin-top:18px"><div class="st"><b>${nm}</b><span>${nm===1?'dia lido':'dias lidos'} em ${MES[m-1].toLowerCase()}${passed?` (de ${passed})`:''}</span></div><div class="st"><b>${ny}</b><span>${ny===1?'dia lido':'dias lidos'} em ${y}</span></div></div></section>`}
+/* humor do livro */
+function moodPick(cur,act){return `<div class="moods" role="group" aria-label="Humor do livro">${MOODS.map(([k,e,l])=>`<button type="button" data-act="${act}" data-k="${k}" aria-pressed="${cur===k}"><span>${e}</span>${l}</button>`).join('')}</div>`}
+/* empréstimos */
+function loanList(){return Array.isArray(S.loans)?S.loans.filter(x=>x&&typeof x==='object'&&x.title):[]}
+function vLoans(){const L=loanList().slice().sort((a,b)=>(!!a.returned-!!b.returned)||String(b.date||'').localeCompare(String(a.date||'')));const out=L.filter(x=>!x.returned).length;
+  return `<section class="sheet"><div class="blob"></div><p class="kicker">controle de</p><h1 class="disp">Empréstimos</h1>
+<p class="muted">${out?`${out} ${out>1?'livros emprestados':'livro emprestado'} agora.`:'Nenhum livro fora de casa agora.'}</p>
+<form class="f" onsubmit="return false"><label>Livro<input type="text" id="ln-title" list="ln-books" autocomplete="off" placeholder="Nome do livro"></label><datalist id="ln-books">${[...new Set(books.map(b=>b.title))].map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+<div class="two"><label>Para quem<input type="text" id="ln-who" autocomplete="off" placeholder="Nome"></label><label>Quando<input type="date" id="ln-date" value="${today()}"></label></div>
+<button class="btn" type="button" data-act="loanadd">Anotar empréstimo</button></form>
+${L.map(x=>{const b=x.bookId&&byId(x.bookId);return `<div class="ln ${x.returned?'back':''}">${b?`<button class="lnc" data-act="book" data-id="${esc(b.id)}" aria-label="Abrir ${esc(b.title)}">${cover(b)}</button>`:`<div class="lnc">${cover({title:x.title})}</div>`}
+<div><b>${esc(x.title)}</b><small class="muted">Com ${esc(x.person)}${x.date?' desde '+br(x.date):''}${x.returned&&x.returnedAt?' · voltou em '+br(x.returnedAt):''}</small>
+<div class="yn" role="group" aria-label="Devolvido?"><span>Devolvido?</span><button data-act="loanret" data-id="${esc(x.id)}" data-v="1" aria-pressed="${!!x.returned}">Sim</button><button data-act="loanret" data-id="${esc(x.id)}" data-v="0" aria-pressed="${!x.returned}">Não</button></div></div>
+<button class="ib" data-act="loandel" data-id="${esc(x.id)}" aria-label="Apagar este empréstimo">×</button></div>`}).join('')}</section>`}
+/* lidos nos anos anteriores */
+function prevYears(){const cy=now.getFullYear();return[...new Set(books.filter(b=>isRead(b)&&+b.year&&+b.year<cy).map(b=>+b.year))].sort((a,b)=>b-a)}
+function vPrev(){const ys=prevYears();if(!ys.length)return `<section class="sheet"><div class="blob"></div><p class="kicker">lidos no</p><h1 class="disp">Ano anterior</h1><div class="empty"><p class="muted">Quando você tiver livros lidos em anos anteriores, eles aparecem aqui.</p></div></section>`;
+  if(!ys.includes(st.py))st.py=ys[0];const L=books.filter(b=>isRead(b)&&+b.year===st.py).sort((a,b)=>(+a.month-+b.month)||((a.createdAt||0)-(b.createdAt||0)));
+  return `${ys.length>1?`<div class="chips">${ys.map(y=>`<button class="chip" data-act="py" data-y="${y}" aria-current="${y===st.py}">${y}</button>`).join('')}</div>`:''}
+<section class="sheet gridp"><div class="blob"></div><p class="kicker">lidos em</p><h1 class="disp">${st.py}</h1><p class="muted">${L.length} ${L.length>1?'livros':'livro'}.</p>
+<div class="idx">${L.map(b=>`<button class="ix" data-act="book" data-id="${esc(b.id)}"><b>${esc(b.title)}${b.author?' – '+esc(b.author):''}</b><br>${starsH(b.rating)}</button>`).join('')}</div></section>`}
 
 function vLogin(){const m=authMode;const T={login:'Entrar',signup:'Criar conta',reset:'Enviar link',newpass:'Salvar nova senha'};
   return `<section class="sheet login"><div class="blob"></div><p class="kicker">meu diário de</p><h1 class="disp">Leituras</h1>
@@ -707,9 +780,9 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.prev
 function render(){
   let h;document.body.classList.toggle('out',!uid||authMode==='newpass');if(!ready)h='<div class="loading"><div class="spin" style="margin:0 auto 12px"></div>Abrindo seu diário…</div>';
   else if(!uid||authMode==='newpass')h=vLogin();
-  else{const V={home:vHome,month:vMonth,book:vBook,add:vAdd,edit:vEdit,ch:vCh,photos:vPhotos,tbr:vTbr,aband:vAband,quotes:vQuotes,best:vBestTab};h=MENUB+(V[st.view]||vHome)()}
+  else{const V={today:vToday,home:vHome,month:vMonth,book:vBook,add:vAdd,edit:vEdit,ch:vCh,photos:vPhotos,tbr:vTbr,aband:vAband,quotes:vQuotes,best:vBestTab,loans:vLoans,prev:vPrev};h=MENUB+(V[st.view]||vToday)()}
   app.innerHTML=h;
-  const tab={book:'month',edit:'add'}[st.view]||st.view;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab));
+  const tab={book:'home',month:'home',edit:'add'}[st.view]||st.view;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab));
   const key=st.view+':'+st.book+':'+st.month;if(key!==lastKey){window.scrollTo(0,0);lastKey=key}
   const cur=app.querySelector('.chip[aria-current=true]');if(cur)cur.scrollIntoView({inline:'center',block:'nearest'});
 }
@@ -755,6 +828,17 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
     gbRes=null;const url=x.cover&&typeof x.cover.src==='string'?x.cover.src:'';if(url)draft.cover={src:url};go('add');
     if(/^https:/.test(url)){const mine=draft;try{const r=await fetch(url,{mode:'cors'});if(!r.ok)throw 0;const bl=await r.blob();if(bl.size<2000)throw 0;const s2=await storeImage(bl,true);mine.cover={src:s2.src};mine.color=s2.color;if(draft===mine&&st.view==='add'){readAdd();render()}}catch(e){}}
     break}
+  case 'day':{const v=dailyMap()[d.k];setDay(d.k,v===1?0:v===0?null:1);render();break}
+  case 'todayset':{const k=today(),v=+d.v;setDay(k,dailyMap()[k]===v?null:v);render();if(v===1&&dailyMap()[k]===1)toast('Dia marcado como lido!');break}
+  case 'dstep':{let m=st.dm+ +d.d,y=st.dy;if(m<1){m=12;y--}if(m>12){m=1;y++}st.dm=m;st.dy=y;render();break}
+  case 'bmood':{const b0=byId(st.book);if(!b0)break;const b=JSON.parse(JSON.stringify(b0));b.mood=b.mood===d.k?'':d.k;try{await persist(b)}catch(err){break}render();break}
+  case 'fmood':finMood=finMood===d.k?'':d.k;sheet.querySelectorAll('#fin-mood button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===finMood));break;
+  case 'loanadd':{const ti=$('#ln-title').value.trim(),who=$('#ln-who').value.trim(),dt=$('#ln-date').value;if(!ti){toast('Escreva o nome do livro.');break}if(!who){toast('Para quem você emprestou?');break}
+    const b=books.find(x=>normT(x.title)===normT(ti));S.loans=[{id:gen(),title:b?b.title:ti,bookId:b?b.id:null,person:who,date:dt||today(),returned:false},...loanList()];saveS();render();toast('Empréstimo anotado!');break}
+  case 'loanret':{S.loans=loanList().map(x=>x.id===d.id?{...x,returned:d.v==='1',returnedAt:d.v==='1'?(x.returnedAt||today()):null}:x);saveS();render();break}
+  case 'loandel':{const x=loanList().find(z=>z.id===d.id);if(!x)break;openSheet('Apagar este empréstimo?',`<p>“${esc(x.title)}” com ${esc(x.person)} vai sair da lista.</p><div class="acts"><button class="btn danger" data-act="loandelyes" data-id="${esc(x.id)}">Apagar</button><button class="btn ghost" data-act="close">Cancelar</button></div>`);break}
+  case 'loandelyes':S.loans=loanList().filter(x=>x.id!==d.id);saveS();closeSheet();render();toast('Empréstimo apagado.');break;
+  case 'py':st.py=+d.y;render();break;
   case 'abandon':{const b=byId(st.book);if(b)stopSheet(b);break}
   case 'stopedit':{const b=byId(d.id);if(b)stopSheet(b);break}
   case 'abandyes':{const b0=byId(d.id);if(!b0)break;const b=JSON.parse(JSON.stringify(b0));const was=b.status;b.status='abandonado';b.end='';b.stopPage=num($('#stop-page').value);b.stopWhy=$('#stop-why').value.trim();derive(b);closeSheet();
@@ -774,6 +858,9 @@ ${mi('aband','Abandonei',ab?`${ab} ${ab>1?'livros':'livro'} no cemitério dos li
 ${mi('quotes','Minhas citações favoritas',qn?`${qn} ${qn>1?'citações guardadas':'citação guardada'}`:'Todas as citações dos seus livros')}
 ${mi('best','Melhores do ano e batalha','Um favorito por mês e o grande ganhador')}
 ${mi('photos','Fotos/referências','As fotos de todos os livros')}
+${mi('loans','Controle de empréstimos',(()=>{const n=loanList().filter(x=>!x.returned).length;return n?`${n} ${n>1?'livros emprestados':'livro emprestado'} agora`:'Para quem você emprestou cada livro'})())}
+${prevYears().length?mi('prev','Lidos no ano anterior','Nome, autor e nota de cada livro'):''}
+${mi('month','Meses','O mural de capas de cada mês')}
 <p class="sep">Conta e backup</p><p class="small muted" style="margin:0 0 6px">Conectada como <b>${esc(userEmail)}</b>. Seus livros ficam guardados na nuvem.</p>
 <button class="pi" data-act="bkmake"><span><b>Fazer backup</b><small>Salva um arquivo com livros, desafios e fotos</small></span></button>
 <button class="pi" data-act="bkimport"><span><b>Importar backup</b><small>Traz livros de um arquivo de backup ou do app antigo</small></span></button>
@@ -815,10 +902,10 @@ ${mi('photos','Fotos/referências','As fotos de todos os livros')}
   case 'sugbingo':{const bd=bingoData();bd.marks[+d.i]=st.book;ss('bingo',bd);render();toast('Quadrado marcado no bingo!');break}
   case 'sugalpha':{const set=JSON.parse(JSON.stringify(gs('alpha')||{}));set[d.l]=st.book;ss('alpha',set);render();toast('Livro colocado na letra '+d.l+'!');break}
   case 'sugbest':{const set=JSON.parse(JSON.stringify(gs('best')||{}));set[d.m]=st.book;ss('best',set);render();toast('Escolhido como melhor do mês!');break}
-  case 'finish':{const b=byId(st.book);finRate=+b.rating||0;openSheet('Terminei!',`<div class="f"><label>Terminei em<input type="date" id="fin-date" value="${today()}"></label><div><span style="font-weight:700;font-size:14px">Quantas estrelas?</span><div class="rate" id="fin-rate">${[1,2,3,4,5].map(i=>`<button type="button" data-act="frate" data-n="${i}" class="${i<=finRate?'on':''}" aria-label="${i} estrelas">★</button>`).join('')}</div></div><button class="btn" data-act="finyes">Guardar na estante</button><p class="small muted" style="margin:0">Depois você ainda pode acrescentar a experiência final e as citações.</p></div>`);break}
+  case 'finish':{const b=byId(st.book);finRate=+b.rating||0;finMood=b.mood||'';openSheet('Terminei!',`<div class="f"><label>Terminei em<input type="date" id="fin-date" value="${today()}"></label><div><span style="font-weight:700;font-size:14px">Quantas estrelas?</span><div class="rate" id="fin-rate">${[1,2,3,4,5].map(i=>`<button type="button" data-act="frate" data-n="${i}" class="${i<=finRate?'on':''}" aria-label="${i} estrelas">★</button>`).join('')}</div></div><div id="fin-mood"><span style="font-weight:700;font-size:14px">Humor do livro</span>${moodPick(finMood,'fmood')}</div><button class="btn" data-act="finyes">Guardar na estante</button><p class="small muted" style="margin:0">Depois você ainda pode acrescentar a experiência final e as citações.</p></div>`);break}
   case 'frate':finRate=finRate===+d.n?0:+d.n;sheet.querySelectorAll('#fin-rate button').forEach((x,i)=>x.classList.toggle('on',i<finRate));break;
   case 'finyes':{const b=JSON.parse(JSON.stringify(byId(st.book)));const end=$('#fin-date').value||today();if(pd(b.start)&&pd(end)<pd(b.start)){toast('A conclusão está antes do início.');break}
-    b.end=end;b.status='lido';if(finRate)b.rating=finRate;derive(b);closeSheet();try{await persist(b)}catch(err){break}st.year=+b.year;st.month=+b.month;render();toast('Livro concluído! Já está na sua estante.');break}
+    b.end=end;b.status='lido';if(finRate)b.rating=finRate;b.mood=finMood||'';derive(b);closeSheet();try{await persist(b)}catch(err){break}st.year=+b.year;st.month=+b.month;render();toast('Livro concluído! Já está na sua estante.');break}
   case 'addquote':openSheet('Nova citação',`<div class="f"><textarea id="q-text" placeholder="Cole ou fale a citação. Para mais de uma, deixe uma linha em branco entre elas."></textarea>${micBtn('q-text')}<button class="btn" data-act="quoteyes">Guardar citação</button></div>`);break;
   case 'quoteyes':{const qs=$('#q-text').value.split(/\n\s*\n/).map(x=>x.trim().replace(/^["“”']+|["“”']+$/g,'')).filter(Boolean);if(!qs.length)break;const b=JSON.parse(JSON.stringify(byId(st.book)));b.quotes=[...(b.quotes||[]),...qs];closeSheet();await persist(b);render();toast(qs.length>1?'Citações guardadas!':'Citação guardada!');break}
   case 'pick':pickCb&&pickCb(d.id);break;
