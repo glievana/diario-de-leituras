@@ -354,7 +354,7 @@ let sTimer,sChain=Promise.resolve();
 function saveS(){cacheSave();clearTimeout(sTimer);sTimer=setTimeout(()=>{const body=JSON.parse(JSON.stringify(S));
   sChain=sChain.then(async()=>{const{error}=await sb.from('settings').upsert({user_id:uid,data:body,updated_at:new Date().toISOString()});if(error)throw error})
   .catch(()=>toast('Não consegui salvar os desafios agora. Confira a internet.'))},450)}
-function clean(b){const o=JSON.parse(JSON.stringify(b));delete o.aiText;delete o._new;delete o._fromAI;delete o._gb;return o}
+function clean(b){const o=JSON.parse(JSON.stringify(b));delete o._ownCover;delete o.aiText;delete o._new;delete o._fromAI;delete o._gb;return o}
 async function persist(b){b.updatedAt=Date.now();const c=clean(b);const i=books.findIndex(x=>x.id===c.id);if(i<0)books.push(c);else books[i]=c;cacheSave();
   const{error}=await sb.from('books').upsert({id:c.id,user_id:uid,data:c,updated_at:new Date().toISOString()});
   if(error){toast('Não consegui salvar na nuvem. Confira a internet e tente de novo.');throw error}}
@@ -377,7 +377,7 @@ async function storeImage(file,isCover){const c=await toCanvas(file,isCover?900:
 
 /* busca do livro: Google Books, com Open Library de reserva */
 const CFG=window.DIARIO_CONFIG||{};
-const GENRES=[['science fiction','Ficção científica'],['young adult','Jovem adulto'],['juvenile','Infantojuvenil'],['fantasy','Fantasia'],['romance','Romance'],['love','Romance'],['thriller','Suspense'],['suspense','Suspense'],['mystery','Mistério'],['detective','Policial'],['crime','Policial'],['horror','Terror'],['dystop','Distopia'],['historical','Ficção histórica'],['biography','Biografia'],['autobiography','Biografia'],['memoir','Memórias'],['self-help','Autoajuda'],['psychology','Psicologia'],['poetry','Poesia'],['history','História'],['philosophy','Filosofia'],['religion','Religião'],['business','Negócios'],['true crime','True crime'],['comics','Quadrinhos'],['drama','Drama'],['humor','Humor'],['literary','Ficção literária'],['fiction','Ficção']];
+const GENRES=[['ficção científica','Ficção científica'],['fantasia','Fantasia'],['terror','Terror'],['mistério','Mistério'],['policial','Policial'],['suspense','Suspense'],['biografia','Biografia'],['autoajuda','Autoajuda'],['poesia','Poesia'],['distopia','Distopia'],['science fiction','Ficção científica'],['young adult','Jovem adulto'],['juvenile','Infantojuvenil'],['fantasy','Fantasia'],['romance','Romance'],['love','Romance'],['thriller','Suspense'],['suspense','Suspense'],['mystery','Mistério'],['detective','Policial'],['crime','Policial'],['horror','Terror'],['dystop','Distopia'],['historical','Ficção histórica'],['biography','Biografia'],['autobiography','Biografia'],['memoir','Memórias'],['self-help','Autoajuda'],['psychology','Psicologia'],['poetry','Poesia'],['history','História'],['philosophy','Filosofia'],['religion','Religião'],['business','Negócios'],['true crime','True crime'],['comics','Quadrinhos'],['drama','Drama'],['humor','Humor'],['literary','Ficção literária'],['fiction','Ficção']];
 function genrePt(cats){const t=(cats||[]).join(' / ').toLowerCase();if(!t)return'';for(const[k,v]of GENRES)if(t.includes(k))return v;const last=(cats[0]||'').split('/').pop().trim();return last}
 const txt=h=>{if(!h)return'';const d=new DOMParser().parseFromString(String(h).replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>/gi,'\n\n'),'text/html');return(d.body.textContent||'').replace(/\n{3,}/g,'\n\n').trim()};
 function gbMap(it){const v=it.volumeInfo||{},im=v.imageLinks||{};let c=im.thumbnail||im.smallThumbnail||'';
@@ -390,13 +390,70 @@ async function olFetch(q){const r=await fetch('https://openlibrary.org/search.js
 async function findBook(q){let out=[];try{out=await gbFetch(q,'pt');if(out.length<4){const more=await gbFetch(q,'');more.forEach(x=>{if(!out.some(y=>y.title===x.title&&y.author===x.author))out.push(x)})}}catch(e){}
   if(!out.length){try{out=await olFetch(q)}catch(e){}}
   out.sort((a,b)=>(!!b.cover-!!a.cover)||(!!b.synopsis-!!a.synopsis));return out.slice(0,10)}
-async function applyFound(d,x){d.title=x.title+(x.sub&&x.sub.length<40?': '+x.sub:'');if(x.author)d.author=x.author;if(x.pages&&!num(d.pages))d.pages=x.pages;if(x.genre&&!d.genre)d.genre=x.genre;
+const TROPES=[
+ ['enemies to lovers',/enemies.to.lovers|inimig[oa]s?\b[^.]{0,80}(amor|apaixon|romance)|rivais|arqui-?inimig|rival(?!idade)|archenem/],
+ ['friends to lovers',/friends.to.lovers|melhor(es)? amig[oa]s?[^.]{0,60}(amor|apaixon|sentimento)|amigos de infância|best friends?[^.]{0,40}(love|fall)/],
+ ['fake dating',/fake.dating|namoro (de mentira|falso|de fachada)|fing(ir|em|e)[^.]{0,20}(namor|noiv)|fake relationship|pretend(ing)? to (date|be (engaged|together))/],
+ ['casamento por conveniência',/casamento (de conveniência|arranjado|por contrato|falso)|arranged marriage|marriage of convenience|contract marriage/],
+ ['segunda chance',/second.chance|segunda chance|primeiro amor[^.]{0,40}(volta|reencontr)|reencontr\w*[^.]{0,40}(amor|ex-)/],
+ ['proximidade forçada',/forced proximity|(dividir|divide|dividem|compartilh)\w*[^.]{0,25}(apartamento|quarto|casa|cama)|only one bed|uma (única )?cama|presos? juntos|stuck together|share (a|an) (flat|apartment|bed)/],
+ ['grumpy x sunshine',/grumpy|ranzinza|mal-humorad|carrancud/],
+ ['slow burn',/slow.burn/],
+ ['triângulo amoroso',/triângulo amoroso|love triangle/],
+ ['romance no trabalho',/(seu|sua|o|a) (chefe|patr[ãa]o)\b|colega de trabalho|\bboss\b|coworker|workplace romance/],
+ ['cidade pequena',/cidade(zinha)? pequena|cidadezinha|small.town/],
+ ['família encontrada',/found family|família (escolhida|improvável)/],
+ ['realeza',/princes[ae]s?\b|príncipe|rainha|\brei\b|\bking\b|\bqueen\b|royal|realeza|trono|throne|coroa\b|\bcrown\b/],
+ ['fadas',/\bfadas?\b|\bfae\b|faerie|feéric/],
+ ['bruxas',/bruxa|feiticeir|\bwitch/],
+ ['dragões',/drag(ão|ões)|dragon/],
+ ['vampiros',/vampir/],
+ ['escolhida',/a escolhida|o escolhido|chosen one|profecia|prophecy/],
+ ['academia de magia',/academia (de|militar)|escola de magia|magic(al)? (school|academy)|\bacademy\b/],
+ ['dark academia',/dark academia/],
+ ['viagem no tempo',/viag(em|ens) no tempo|time.travel/],
+ ['distopia',/distopi|dystopi/],
+ ['assassinato',/assassinat|homicíd|murder|serial killer|assassin(o|a)\b/],
+ ['segredos de família',/segredos?\b[^.]{0,40}família|família[^.]{0,40}segredos?|family secrets?/],
+ ['luto',/\bluto\b|grief|grieving|morte (do|da|de seu|de sua)|perd(a|eu) (o|a|seu|sua) (pai|mãe|marido|esposa|irm|filh|avó|avô)/],
+ ['releitura',/releitura|reconto|retelling|reimagin/],
+ ['livros e livrarias',/livraria|bookstore|bookshop|biblioteca|library|livreir/],
+ ['esportes',/hóquei|hockey|futebol|football|basquete|basketball|jogador|athlete/],
+ ['romance de férias',/férias|vacation|verão (na|em)|summer (in|at)/],
+ ['ficção histórica',/segunda guerra|world war|guerra mundial|holocausto|século (xv|xvi|xvii|xviii|xix)|regência|regency|victorian|vitorian/],
+];
+function guessTropes(x){const t=[x.title,x.sub,x.synopsis,(x.cats||[]).join(' ')].join(' \n ').toLowerCase();const out=[];
+  for(const[name,re]of TROPES){if(re.test(t))out.push(name);if(out.length>=5)break}return out}
+const normT=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+async function enrich(x){const y={...x,cats:[...(x.cats||[])]};const key=normT(x.title),au=normT(x.author).split(' ')[0]||'';
+  const same=(gbRes||[]).filter(z=>z!==x&&normT(z.title)===key&&(!au||normT(z.author).includes(au)));
+  for(const z of same){if(!y.pages&&z.pages)y.pages=z.pages;if(!y.synopsis&&z.synopsis)y.synopsis=z.synopsis;if(z.cats)z.cats.forEach(c=>{if(!y.cats.includes(c))y.cats.push(c)})}
+  if(!y.pages||!y.cats.length){try{const ol=await olFetch(x.title+(x.author?' '+x.author.split(',')[0]:''));const m=ol.find(z=>normT(z.title)===key)||ol[0];
+    if(m){if(!y.pages&&m.pages)y.pages=m.pages;(m.cats||[]).forEach(c=>{if(!y.cats.includes(c))y.cats.push(c)})}}catch(e){}}
+  y.genre=genrePt(y.cats)||y.genre;return y}
+async function applyFound(d,x){x=await enrich(x);const tr=guessTropes(x);if(tr.length)d.tropes=[...new Set([...(d.tropes||[]),...tr])].slice(0,8);d.title=x.title+(x.sub&&x.sub.length<40?': '+x.sub:'');if(x.author)d.author=x.author;if(x.pages&&!num(d.pages))d.pages=x.pages;if(x.genre)d.genre=x.genre;
   if(x.synopsis&&!d.synopsis)d.synopsis=x.synopsis;d.synopsisFromAI=false;
   const t=x.cats.join(' ').toLowerCase(),hint=new Set(d.bingoHints||[]);
   if(/fantasy/.test(t))hint.add(8);if(/mystery|thriller|suspense|crime|detective/.test(t))hint.add(16);if(/poetry/.test(t))hint.add(23);if(/science fiction|dystop/.test(t))hint.add(22);if(/biograph|memoir|true/.test(t))hint.add(3);if(x.year==String(new Date().getFullYear()))hint.add(14);if(/brazil/.test(t))hint.add(9);
+  if((d.tropes||[]).includes('enemies to lovers'))hint.add(6);if((d.tropes||[]).includes('slow burn'))hint.add(21);if((d.tropes||[]).includes('ficção histórica'))hint.add(3);if(num(d.pages)>500)hint.add(4);
   d.bingoHints=[...hint];
   if(x.cover&&!d.cover){try{const r=await fetch(x.cover,{mode:'cors'});if(!r.ok)throw 0;const bl=await r.blob();if(bl.size<2000)throw 0;const s2=await storeImage(bl,true);d.cover={src:s2.src};d.color=s2.color}
     catch(e){d.cover={src:x.cover};d.color=d.color||hashCol(d.title)}}}
+
+/* ler o nome do livro pela foto da capa (no próprio aparelho, gratuito) */
+let ocrLib=null,ocrWorker=null;
+function loadScript(src){return new Promise((r,j)=>{const e=document.createElement('script');e.src=src;e.onload=r;e.onerror=()=>j(new Error('script'));document.head.append(e)})}
+async function ocrCover(file){if(!ocrLib){await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');ocrLib=window.Tesseract}
+  if(!ocrWorker)ocrWorker=await ocrLib.createWorker(['por','eng']);
+  const c=await toCanvas(file,1400);const{data}=await ocrWorker.recognize(c);
+  const lines=(data.lines||[]).map(l=>({t:(l.text||'').replace(/[^\p{L}\p{N}'’&:!?,.\- ]/gu,' ').replace(/\s+/g,' ').trim(),h:(l.bbox?l.bbox.y1-l.bbox.y0:0),c:l.confidence||0,y:l.bbox?l.bbox.y0:0}))
+    .filter(l=>l.t.replace(/[^\p{L}]/gu,'').length>=3&&l.c>=45&&!/^(romance|best.?seller|autor[a]? (de|do)|o livro que|mais de|milh(ão|ões)|do autor|da autora|edição|bestseller|new york times|\d+)/i.test(l.t));
+  if(!lines.length)return'';const big=[...lines].sort((a,b)=>b.h-a.h);const top=big.slice(0,3).sort((a,b)=>a.y-b.y);return top.map(l=>l.t).join(' ').slice(0,90)}
+async function coverSearch(file){toast('Lendo a capa…');gbBusy=true;render();let q='';
+  try{const r=await storeImage(file,true);draft.cover={src:r.src};draft.color=r.color;draft._ownCover=true;render()}catch(e){toast('Não consegui guardar a foto. Confira a internet.')}
+  try{q=await ocrCover(file)}catch(e){q=''}
+  if(!q){gbBusy=false;gbRes=null;render();toast('Não consegui ler o nome na capa. Digite o nome do livro.');const i=$('#ai-title');if(i)i.focus();return}
+  draft.title=q;try{gbRes=await findBook(q)}catch(e){gbRes=[]}gbBusy=false;render()}
 
 /* backup */
 const toDataURL=bl=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(bl)});
@@ -492,10 +549,10 @@ function vAdd(){const d=draft;const cv=d.cover&&safeSrc(d.cover.src);
     :`<p class="small muted">Não encontrei esse livro. Confira o nome ou preencha à mão na próxima tela.</p>`):'';
   const picked=d._gb?`<div class="found">${cv?`<img src="${esc(cv)}" alt="">`:`<div class="ph" style="--bc:${col(d)}">${esc(d.title)}</div>`}<div style="flex:1"><b>${esc(d.title)}</b><small class="muted">${esc(d.author)}${d.pages?' · '+d.pages+' páginas':''}</small></div><button type="button" class="link" data-act="gbredo">trocar</button></div>`:'';
   return `<section class="sheet"><div class="blob"></div><p class="kicker">novo livro</p><h1 class="disp">Comecei a ler</h1>
-<p class="muted">Digite o nome do livro e toque em Buscar: eu trago capa, autor, gênero, páginas e sinopse. Experiência, citações e fotos você vai juntando durante a leitura.</p>
+<p class="muted">Digite o nome do livro ou tire uma foto da capa: eu trago autor, gênero, páginas, tropes e sinopse. Experiência, citações e fotos você vai juntando durante a leitura.</p>
 <form class="f" id="af" onsubmit="return false">
 ${picked||`<label>Nome do livro<input type="text" id="ai-title" value="${esc(d.title)}" placeholder="Ex.: Amor(es) verdadeiro(s)" enterkeyhint="search" autocomplete="off"></label>
-<button class="btn" type="button" data-act="gb" ${gbBusy?'disabled':''}>${gbBusy?'<div class="spin" style="border-color:#fff;border-right-color:transparent"></div> Buscando…':'Buscar livro'}</button>${res}`}
+<div class="two"><button class="btn" type="button" data-act="gb" ${gbBusy?'disabled':''}>${gbBusy?'<div class="spin" style="border-color:#fff;border-right-color:transparent"></div> Buscando…':'Buscar livro'}</button><button class="btn soft" type="button" data-act="coverocr" ${gbBusy?'disabled':''}>Foto da capa</button></div>${cv&&!d._gb?`<div class="found"><img src="${esc(cv)}" alt=""><small class="muted">Esta foto vai ser a capa do livro.</small></div>`:''}${res}`}
 <div class="two"><label>Situação<select id="ai-status"><option value="lendo" ${d.status==='lendo'?'selected':''}>Comecei agora</option><option value="lido" ${d.status==='lido'?'selected':''}>Já terminei</option><option value="abandonado" ${d.status==='abandonado'?'selected':''}>Abandonei</option></select></label><label>Formato${fmtSel(d.format,'ai-format')}</label></div>
 <div class="two"><label>Comecei em<input type="date" id="ai-start" value="${esc(d.start)}"></label><label>Terminei em<input type="date" id="ai-end" value="${esc(d.end)}" ${d.status==='lendo'?'disabled':''}></label></div>
 <details ${d.aiText?'open':''}><summary style="font-weight:700;cursor:pointer;min-height:40px">Quer já contar algo? (opcional)</summary>
@@ -630,7 +687,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   case 'gb':{readAdd();if(!draft.title){toast('Digite o nome do livro.');break}gbBusy=true;render();try{gbRes=await findBook(draft.title)}catch(e){gbRes=[]}gbBusy=false;render();break}
   case 'gbpick':{readAdd();const x=gbRes&&gbRes[+d.i];if(!x)break;t.disabled=true;gbBusy=true;toast('Trazendo os dados do livro…');try{await applyFound(draft,x)}catch(e){}draft._gb=true;gbBusy=false;gbRes=null;render();break}
   case 'gbnone':readAdd();gbRes=null;draft._gb=false;go('edit');break;
-  case 'gbredo':readAdd();draft._gb=false;draft.cover=null;draft.author='';draft.synopsis='';draft.genre='';draft.pages=null;draft.color='';gbRes=null;render();break;
+  case 'gbredo':readAdd();draft._gb=false;if(!draft._ownCover)draft.cover=null;draft.author='';draft.synopsis='';draft.genre='';draft.pages=null;draft.color='';gbRes=null;render();break;
   case 'menu':openSheet('Conta e backup',`<div class="plist menu"><p class="small muted" style="margin:0 0 6px">Conectada como <b>${esc(userEmail)}</b>. Seus livros ficam guardados na nuvem.</p>
 <button class="pi" data-act="bkmake"><span><b>Fazer backup</b><small>Salva um arquivo com livros, desafios e fotos</small></span></button>
 <button class="pi" data-act="bkimport"><span><b>Importar backup</b><small>Traz livros de um arquivo de backup ou do app antigo</small></span></button>
@@ -643,6 +700,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   case 'logout':closeSheet();await sb.auth.signOut();break;
   case 'auth':authMode=d.m;authErr='';authMsg='';render();break;
   case 'rate':readForm();draft.rating=draft.rating===+d.n?0:+d.n;render();break;
+  case 'coverocr':readAdd();fileMode={kind:'coverocr'};fi.multiple=false;fi.value='';fi.click();break;
   case 'pickcover':syncDraft();fileMode={kind:'cover'};fi.multiple=false;fi.value='';fi.click();break;
   case 'pickimgs':readForm();fileMode={kind:'draftimgs'};fi.multiple=true;fi.value='';fi.click();break;
   case 'rmimg':readForm();draft.images.splice(+d.i,1);render();break;
@@ -684,7 +742,8 @@ fj.addEventListener('change',async()=>{const f=fj.files&&fj.files[0];if(!f)retur
   openSheet('Importando',`<div class="f"><p class="small" id="im-st" style="margin:0">Lendo o arquivo…</p><div class="bar prog2"><i id="im-bar" style="width:0%"></i></div><p class="small muted" style="margin:0">Não feche o app até terminar.</p></div>`);
   try{const n=await importBackup(f,(k,tot)=>{const x=$('#im-bar'),y=$('#im-st');if(x)x.style.width=Math.round(k/tot*100)+'%';if(y)y.textContent=`Livros: ${k} de ${tot}`});closeSheet();render();toast(n+(n===1?' livro importado!':' livros importados!'))}
   catch(err){closeSheet();toast(err&&err.message&&!/^\{/.test(err.message)?err.message:'Não consegui importar esse arquivo.')}});
-fi.addEventListener('change',async()=>{const files=[...fi.files];if(!files.length||!fileMode)return;const fm=fileMode;fileMode=null;toast('Guardando a foto…');
+fi.addEventListener('change',async()=>{const files=[...fi.files];if(!files.length||!fileMode)return;const fm=fileMode;fileMode=null;if(fm.kind!=='coverocr')toast('Guardando a foto…');
+  if(fm.kind==='coverocr'){await coverSearch(files[0]);return}
   try{if(fm.kind==='cover'){const r=await storeImage(files[0],true);draft.cover={src:r.src};draft.color=r.color;render()}
     else{const out=[];for(const f of files.slice(0,8)){const r=await storeImage(f,false);out.push({src:r.src})}
       const order=['heart','polaroid','circle','arch'];

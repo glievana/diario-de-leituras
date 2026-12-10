@@ -1,0 +1,16 @@
+name: Manter o Supabase acordado
+# O plano gratuito do Supabase pausa projetos parados por 7 dias.
+# Esta tarefa chama o banco a cada 3 dias para ele continuar ativo.
+on:
+  schedule:
+    - cron: '17 12 */3 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar o banco
+        run: |
+          curl -fsS -X POST "https://snapzkmlwbyerzqjdgkt.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_3aEgANVVYJaLJ2Q9H-gRyg_GddoB3nm" \
+            -H "Content-Type: application/json" -d '{}'
