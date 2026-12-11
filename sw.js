@@ -1,5 +1,5 @@
 // Diário de Leituras: guarda o app no aparelho para abrir rápido e sem internet.
-const V = 'diario-v6';
+const V = 'diario-v7';
 const SHELL = ['./', 'index.html', 'config.js', 'supabase.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
