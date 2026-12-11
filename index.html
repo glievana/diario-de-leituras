@@ -247,6 +247,42 @@ nav.bot .plus svg{width:26px;height:26px}
 .ab .acts{margin-top:10px}.ab .acts .btn{flex:1 1 120px;min-height:40px;padding:0 12px;font-size:14px}
 .qc{margin:20px 0 0;padding:4px 0 16px;border-bottom:1px dashed var(--line);text-align:center}
 .qc .q{margin-top:6px}
+/* luzes da estante */
+.garland{display:flex;justify-content:space-around;height:16px;margin:0 8px -2px;border-top:1.5px solid color-mix(in srgb,var(--wood) 70%,transparent);border-radius:50% 50% 0 0/14px 14px 0 0}
+.garland i{width:7px;height:10px;border-radius:50% 50% 45% 45%;margin-top:1px;background:color-mix(in srgb,var(--sand) 45%,var(--sheet));border:1px solid color-mix(in srgb,var(--sand) 70%,transparent)}
+.lit .garland i{background:#FFD36A;border-color:#F2B23E;box-shadow:0 0 6px 2px rgba(255,200,90,.75);animation:twinkle 2.4s ease-in-out infinite}
+.lit .garland i:nth-child(3n){animation-delay:.8s}.lit .garland i:nth-child(3n+1){animation-delay:1.6s}
+@keyframes twinkle{50%{opacity:.55;box-shadow:0 0 3px 1px rgba(255,200,90,.45)}}
+.lit .flame{fill:#F4B544;stroke:#E08A2E;filter:drop-shadow(0 0 4px #F7C55A)}
+.lit .shelf{box-shadow:0 6px 0 -3px rgba(0,0,0,.08),0 -18px 30px -24px rgba(255,190,80,.9) inset}
+/* desafios novos */
+.br-map{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:380px;margin:6px auto 0}
+.uf{aspect-ratio:1;border-radius:9px;border:1.5px dashed color-mix(in srgb,var(--coral) 60%,transparent);background:var(--sheet);font:800 12px Nunito;color:var(--muted);padding:0}
+.uf.on{background:var(--bc);border:1.5px solid color-mix(in srgb,var(--bc) 70%,#000);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.br-list{margin-top:16px}.br-list .badge{background:var(--terra);color:#fff}
+.tris{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(18,auto);gap:2px;max-width:260px;margin:4px auto 0;padding:6px;border:2px solid var(--ink);border-radius:8px;background:var(--sheet)}
+.tris i{aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--line) 55%,transparent)}
+.tris i.on{box-shadow:inset 2px 2px 0 rgba(255,255,255,.3),inset -2px -2px 0 rgba(0,0,0,.25)}
+.g12{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.2}.g12.rep{color:#B23B3B;font-weight:700}
+.rainbow{display:block;width:100%;max-width:340px;margin:0 auto}
+.cores{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}
+.cor{border:0;background:none;padding:0;text-align:center;display:grid;gap:4px;font:600 10px Nunito;color:var(--muted)}
+.cor i{height:8px;border-radius:99px;background:var(--c)}
+.cor img,.cor .ph,.cor .slot{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px;background:color-mix(in srgb,var(--c) 18%,var(--sheet));border:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent)}
+.cor img,.cor .ph{border:0}
+/* medalhas e perfil */
+.medal{width:64px;height:80px;display:block;margin:0 auto}
+.mdl{text-align:center;display:grid;gap:3px;justify-items:center}.mdl b{font:700 14px/1.25 'Playfair Display';color:var(--terra)}.mdl small{color:var(--muted);font-size:12px}
+.medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+@media(min-width:620px){.medals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.celebrate{display:grid;gap:18px;text-align:center}
+.celebrate .medal{width:96px;height:120px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+.av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--blush);color:var(--terra);font:700 18px 'Playfair Display'}
+.av.avbig{width:96px;height:96px;aspect-ratio:1;font-size:40px;border:3px solid var(--sheet);box-shadow:0 0 0 2px var(--coral)}
+.prof{display:flex;gap:16px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.avb{border:0;background:none;padding:0;display:grid;align-self:center;align-content:start;justify-items:center;gap:4px;font:700 12px Nunito;color:var(--terra)}
+.profi{background:color-mix(in srgb,var(--blush) 60%,var(--card))}
 /* hoje */
 .today-q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0 4px}
 .today-q .btn[aria-pressed=false]{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
@@ -326,6 +362,7 @@ body.out nav.bot{display:none}
 {
 const $=s=>document.querySelector(s);
 const app=$('#app'),sheet=$('#sheet'),toastEl=$('#toast'),fi=$('#fi'),fj=$('#fj'),nav=$('#nav');
+const APPV='6'; // igual ao número de sw.js (diario-vN)
 const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const MS=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 const SHAPES={heart:'Coração',circle:'Círculo',arch:'Arco',polaroid:'Polaroid',rect:'Retângulo'};
@@ -337,7 +374,7 @@ const BINGO=['Um livro com capa rosa','Um livro que se passa em outro país','Um
 const H=[92,84,98,88,102,86,95,90,100,83];
 const BOW='<svg class="bow" viewBox="0 0 40 20" aria-hidden="true"><path d="M20 10C14 2 4 2 4 8s10 6 16 2zm0 0c6-8 16-8 16-2s-10 6-16 2zM20 10l-5 9M20 10l5 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const PLANT='<svg class="deco" viewBox="0 0 34 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 42h18l-2 16H10z"/><path d="M17 42V20M17 30c-6-2-9-7-8-12 5 1 8 6 8 12zM17 26c5-3 9-3 11-9-6-1-10 3-11 9zM17 36c-4 0-8-2-10-6 5-1 8 1 10 6z"/></svg>';
-const CANDLE='<svg class="deco" viewBox="0 0 34 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="9" y="38" width="16" height="20" rx="2"/><path d="M17 38v-5M17 33c-3-3-2-6 0-9 2 3 3 6 0 9z"/><path d="M14 48c1.5-2 4.5-2 6 0-1.5 2-4.5 2-6 0z"/><path d="M5 22l1-3 1 3-3-1zM28 14l1-3 1 3-3-1z"/></svg>';
+const CANDLE='<svg class="deco" viewBox="0 0 34 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="9" y="38" width="16" height="20" rx="2"/><path d="M17 38v-5"/><path class="flame" d="M17 33c-3-3-2-6 0-9 2 3 3 6 0 9z"/><path d="M14 48c1.5-2 4.5-2 6 0-1.5 2-4.5 2-6 0z"/><path d="M5 22l1-3 1 3-3-1zM28 14l1-3 1 3-3-1z"/></svg>';
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 const SPARK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>';
 const CROWN='<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 34 6 10l14 12 12-18 12 18 14-12-4 24z"/><circle cx="6" cy="9" r="2.5"/><circle cx="32" cy="4" r="2.5"/><circle cx="58" cy="9" r="2.5"/></svg>';
@@ -367,7 +404,7 @@ async function signUrls(){const ps=[...urlWant].filter(p=>!urlCache.has(p));urlW
   soft()}
 function urlStore(){try{return JSON.parse(localStorage.getItem('diario-urls')||'{}')}catch(e){return{}}}
 function loadUrlCache(){const st=urlStore(),n=Date.now();for(const[k,v]of Object.entries(st))if(v&&v.e>n&&!urlCache.has(k))urlCache.set(k,v.u)}
-function allPaths(){const out=[];books.forEach(b=>{[b.cover,...(b.images||[])].forEach(im=>{if(im&&typeof im.src==='string'&&im.src.startsWith('sb:'))out.push(im.src.slice(3))})});return out}
+function allPaths(){const out=[];const pp=S.profile&&S.profile.photo&&S.profile.photo.src;if(typeof pp==='string'&&pp.startsWith('sb:'))out.push(pp.slice(3));books.forEach(b=>{[b.cover,...(b.images||[])].forEach(im=>{if(im&&typeof im.src==='string'&&im.src.startsWith('sb:'))out.push(im.src.slice(3))})});return out}
 const gen=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const hex=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'';
 const PAL=['#C45A1F','#B4654A','#3F7F7A','#8A5A9E','#A2453F','#557A46','#2F6690','#B5838D','#9C6B30'];
@@ -437,11 +474,17 @@ function gbMap(it){const v=it.volumeInfo||{},im=v.imageLinks||{};let c=im.thumbn
   return{title:v.title||'',sub:v.subtitle||'',author:(v.authors||[]).join(', '),pages:v.pageCount||null,synopsis:txt(v.description),cats:v.categories||[],genre:genrePt(v.categories),cover:c,year:(v.publishedDate||'').slice(0,4),lang:v.language||''}}
 async function gbFetch(q,lang){const u='https://www.googleapis.com/books/v1/volumes?maxResults=12&printType=books&q='+encodeURIComponent(q)+(lang?'&langRestrict='+lang:'')+(CFG.googleBooksKey?'&key='+encodeURIComponent(CFG.googleBooksKey):'');
   const r=await fetch(u);if(!r.ok)throw new Error('gb '+r.status);const j=await r.json();return(j.items||[]).map(gbMap).filter(x=>x.title)}
-async function olFetch(q){const r=await fetch('https://openlibrary.org/search.json?limit=10&fields=title,author_name,number_of_pages_median,cover_i,first_publish_year,subject&q='+encodeURIComponent(q));if(!r.ok)throw new Error('ol');const j=await r.json();
-  return(j.docs||[]).map(d=>({title:d.title||'',sub:'',author:(d.author_name||[]).slice(0,2).join(', '),pages:d.number_of_pages_median||null,synopsis:'',cats:(d.subject||[]).slice(0,8),genre:genrePt((d.subject||[]).slice(0,8)),cover:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`:'',year:String(d.first_publish_year||''),lang:''})).filter(x=>x.title)}
-async function findBook(q){let out=[];try{out=await gbFetch(q,'pt');if(out.length<4){const more=await gbFetch(q,'');more.forEach(x=>{if(!out.some(y=>y.title===x.title&&y.author===x.author))out.push(x)})}}catch(e){}
-  if(!out.length){try{out=await olFetch(q)}catch(e){}}
-  out.sort((a,b)=>(!!b.cover-!!a.cover)||(!!b.synopsis-!!a.synopsis));return out.slice(0,10)}
+async function olFetch(q,author){const r=await fetch('https://openlibrary.org/search.json?limit=12&fields=key,title,author_name,number_of_pages_median,cover_i,first_publish_year,subject&title='+encodeURIComponent(q)+(author?'&author='+encodeURIComponent(author):''));if(!r.ok)throw new Error('ol');const j=await r.json();
+  return(j.docs||[]).map(d=>({title:d.title||'',sub:'',author:(d.author_name||[]).filter((a,i,l)=>l.findIndex(z=>normT(z)===normT(a))===i).slice(0,2).join(', '),pages:d.number_of_pages_median||null,synopsis:'',cats:(d.subject||[]).slice(0,8),genre:genrePt((d.subject||[]).slice(0,8)),cover:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`:'',year:String(d.first_publish_year||''),lang:'',olKey:/^\/works\/OL\w+$/.test(d.key||'')?d.key:''})).filter(x=>x.title)}
+async function olDesc(key){try{const r=await fetch('https://openlibrary.org'+key+'.json');if(!r.ok)return'';const j=await r.json();const d=j.description;return txt(typeof d==='string'?d:d&&d.value||'')}catch(e){return''}}
+function relevance(x,q){const a=normT(x.title),b=normT(q);if(!b)return 0;if(a===b)return 6;const full=normT(x.title+' '+x.author);if(a.startsWith(b))return 5;
+  const ws=b.split(' ').filter(w=>w.length>1);const hit=ws.filter(w=>(' '+full+' ').includes(' '+w)).length;return ws.length?Math.round(hit/ws.length*4):0}
+async function findBook(q){let out=[];const add=list=>list.forEach(x=>{if(!out.some(y=>normT(y.title)===normT(x.title)&&normT(y.author)===normT(x.author)))out.push(x)});
+  try{add(await gbFetch('intitle:'+q,'pt'))}catch(e){}
+  if(out.filter(x=>relevance(x,q)>=4).length<3){try{add(await gbFetch(q,''))}catch(e){}}
+  if(out.filter(x=>relevance(x,q)>=4).length<2){try{add(await olFetch(q))}catch(e){}}
+  out.forEach(x=>x._r=relevance(x,q));out=out.filter(x=>x._r>=3);
+  out.sort((a,b)=>(b._r-a._r)||(!!b.cover-!!a.cover)||(!!b.synopsis-!!a.synopsis)||(!!b.pages-!!a.pages));return out.slice(0,8)}
 const TROPES=[
  ['enemies to lovers',/enemies.to.lovers|inimig[oa]s?\b[^.]{0,80}(amor|apaixon|romance)|rivais|arqui-?inimig|rival(?!idade)|archenem/],
  ['friends to lovers',/friends.to.lovers|melhor(es)? amig[oa]s?[^.]{0,60}(amor|apaixon|sentimento)|amigos de infância|best friends?[^.]{0,40}(love|fall)/],
@@ -480,8 +523,10 @@ const normT=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'
 async function enrich(x){const y={...x,cats:[...(x.cats||[])]};const key=normT(x.title),au=normT(x.author).split(' ')[0]||'';
   const same=(gbRes||[]).filter(z=>z!==x&&normT(z.title)===key&&(!au||normT(z.author).includes(au)));
   for(const z of same){if(!y.pages&&z.pages)y.pages=z.pages;if(!y.synopsis&&z.synopsis)y.synopsis=z.synopsis;if(z.cats)z.cats.forEach(c=>{if(!y.cats.includes(c))y.cats.push(c)})}
-  if(!y.pages||!y.cats.length){try{const ol=await olFetch(x.title+(x.author?' '+x.author.split(',')[0]:''));const m=ol.find(z=>normT(z.title)===key)||ol[0];
-    if(m){if(!y.pages&&m.pages)y.pages=m.pages;(m.cats||[]).forEach(c=>{if(!y.cats.includes(c))y.cats.push(c)})}}catch(e){}}
+  if(!y.pages||!y.cats.length||!y.synopsis){try{const ol=y.olKey?[y]:await olFetch(x.title,x.author?x.author.split(',')[0]:'').then(l=>l.length?l:olFetch(x.title));const m=ol.find(z=>normT(z.title)===key)||ol[0];
+    if(m){if(!y.pages&&m.pages)y.pages=m.pages;(m.cats||[]).forEach(c=>{if(!y.cats.includes(c))y.cats.push(c)});if(!y.synopsis&&m.olKey)y.synopsis=await olDesc(m.olKey)}}catch(e){}}
+  if(!y.pages||!y.synopsis||!y.cats.length){try{const more=await gbFetch('intitle:'+x.title+(au?' inauthor:'+au:''),'');const m=more.find(z=>normT(z.title)===key)||more[0];
+    if(m){if(!y.pages&&m.pages)y.pages=m.pages;if(!y.synopsis&&m.synopsis)y.synopsis=m.synopsis;(m.cats||[]).forEach(c=>{if(!y.cats.includes(c))y.cats.push(c)})}}catch(e){}}
   y.genre=genrePt(y.cats)||y.genre;return y}
 async function applyFound(d,x){x=await enrich(x);const tr=guessTropes(x);if(tr.length)d.tropes=[...new Set([...(d.tropes||[]),...tr])].slice(0,8);d.title=x.title+(x.sub&&x.sub.length<40?': '+x.sub:'');if(x.author)d.author=x.author;if(x.pages&&!num(d.pages))d.pages=x.pages;if(x.genre)d.genre=x.genre;
   if(x.synopsis&&!d.synopsis)d.synopsis=x.synopsis;d.synopsisFromAI=false;
@@ -525,7 +570,9 @@ async function importBackup(file,onp){let d;try{d=JSON.parse(await file.text())}
     if(!b.year||!b.month)derive(b);if(!b.status)b.status='lido';fixFmt(b);out.push(clean(b));onp&&onp(++n,list.length)}
   for(let i=0;i<out.length;i+=50){const rows=out.slice(i,i+50).map(c=>({id:c.id,user_id:uid,data:c,updated_at:new Date().toISOString()}));const{error}=await sb.from('books').upsert(rows);if(error)throw error}
   out.forEach(c=>{const i=books.findIndex(x=>x.id===c.id);if(i<0)books.push(c);else books[i]=c});
-  if(d.S&&typeof d.S==='object')for(const k of['goal','bingo','alpha','best','battle']){if(d.S[k]&&typeof d.S[k]==='object')S[k]={...(S[k]||{}),...d.S[k]}}
+  if(d.S&&d.S.profile&&typeof d.S.profile==='object'&&!prof().name&&typeof d.S.profile.name==='string'){const ph=await conv(d.S.profile.photo).catch(()=>null);S.profile={name:d.S.profile.name.slice(0,40),...(ph?{photo:ph}:{})}}
+  if(d.S&&Array.isArray(d.S.medals)){const have=new Set(medalList().map(x=>x.k));S.medals=[...medalList(),...d.S.medals.filter(x=>x&&typeof x.k==='string'&&typeof x.t==='string'&&!have.has(x.k))]}
+  if(d.S&&typeof d.S==='object')for(const k of['goal','bingo','alpha','best','battle','brasil','gen12','cores','chsel']){if(d.S[k]&&typeof d.S[k]==='object')S[k]={...(S[k]||{}),...d.S[k]}}
   if(d.S&&d.S.daily&&typeof d.S.daily==='object'&&!Array.isArray(d.S.daily)){const D={...dailyMap()};for(const[k,v]of Object.entries(d.S.daily))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&(v===0||v===1)&&!(k in D))D[k]=v;S.daily=D}
   if(d.S&&Array.isArray(d.S.loans)){const have=new Set(loanList().map(x=>x.id));S.loans=[...loanList(),...d.S.loans.filter(x=>x&&typeof x==='object'&&x.title&&!have.has(x.id)).map(x=>({...x,id:typeof x.id==='string'&&/^[\w.-]{1,80}$/.test(x.id)?x.id:gen(),bookId:typeof x.bookId==='string'&&byId(x.bookId)?x.bookId:null}))]}
   if(d.S&&Array.isArray(d.S.tbr)){const have=new Set(tbrList().map(x=>normT(x.title)));S.tbr=[...tbrList(),...d.S.tbr.filter(x=>x&&typeof x==='object'&&x.title&&!have.has(normT(x.title))).map(x=>({...x,id:typeof x.id==='string'&&/^[\w.-]{1,80}$/.test(x.id)?x.id:gen()}))]}
@@ -539,7 +586,7 @@ function vHome(){const B=yb(),R=B.filter(isRead),goal=+gs('goal')||50,lendo=book
   const n=Math.max(goal,R.length);let shelves='';
   for(let r=0;r*10<n;r++){let it='';for(let i=r*10;i<Math.min(n,r*10+10);i++){const b=R[i],h=H[i%10];
       it+=b?`<button class="sp on" style="--h:${h}px;--bc:${col(b)};color:${ink(col(b))}" data-act="book" data-id="${esc(b.id)}" aria-label="${esc(b.title)}"><span>${esc(b.title)}</span></button>`:`<div class="sp" style="--h:${h}px">${i+1}</div>`}
-    const deco=r%2?CANDLE:PLANT;shelves+=`<div class="shelf">${r%2?'':deco}${it}${r%2?deco:''}</div>`}
+    const deco=r%2?CANDLE:PLANT;shelves+=`<div class="garland" aria-hidden="true">${'<i></i>'.repeat(11)}</div><div class="shelf">${r%2?'':deco}${it}${r%2?deco:''}</div>`}
   const pct=Math.min(100,Math.round(R.length/goal*100));
   let stats='';if(R.length){const pages=R.reduce((a,b)=>a+(num(b.pages)||0),0);const rated=R.filter(b=>b.rating!=null&&b.rating!=='');const avg=rated.length?(rated.reduce((a,b)=>a+ +b.rating,0)/rated.length):0;
     const cnt=f=>{const m={};R.forEach(b=>{const v=f(b);if(v)m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])[0]};
@@ -558,7 +605,8 @@ ${note?`<p class="banner" style="margin-top:14px">${esc(note)}</p>`:''}
 ${lendo.length?`<h2 class="h2">Lendo agora</h2><div class="reading">${lendo.map(b=>`<button class="rc" data-act="book" data-id="${esc(b.id)}">${cover(b)}<div><b>${esc(b.title)}</b><small class="muted">${b.start?'desde '+br(b.start)+' · dia '+dayN(b):esc(b.author)}</small></div></button>`).join('')}</div>`:''}
 <h2 class="h2">Book tracker</h2>
 ${B.length?'':`<div class="empty"><p>Sua estante está esperando o primeiro livro de ${st.year}.</p><button class="btn" data-act="nav" data-v="add">${SPARK} Adicionar um livro</button></div>`}
-<div class="shelves">${shelves}</div>
+<div class="shelves ${R.length>=goal?'lit':''}">${shelves}</div>
+${R.length>=goal?`<p class="banner" style="text-align:center;margin:-6px 0 14px">✨ Meta de ${st.year} batida! As luzes da estante se acenderam.</p>`:''}
 <label class="goal"><span class="lab">Meta</span><input id="goal" type="number" min="1" max="999" value="${goal}" inputmode="numeric" aria-label="Meta de livros"><span>livros</span><div class="bar" title="${pct}%"><i style="width:${pct}%"></i></div><b>${R.length}/${goal}</b></label>
 ${stats}
 <h2 class="h2">Mês a mês</h2><div class="months">${months}</div></section>`}
@@ -582,24 +630,29 @@ function vBook(){const b=byId(st.book);if(!b){st.view='home';return vHome()}
 <section class="sheet gridp bk" style="--bc:${col(b)}">
 <div class="bk-top"><div class="bk-cover">${cover(b)}</div><div><h1 class="bk-title">${esc(b.title)}</h1>${b.author?`<p class="bk-author">${esc(b.author)}</p>`:''}
 ${lendo?`<p><span class="badge lendo">Lendo${dn?' · dia '+dn:''}</span></p>`:b.status==='abandonado'?'<p><span class="badge abandonado">Abandonei</span></p>':''}<div class="tags">${(b.tropes||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></div>
-<div class="bk-cols"><div><ul class="facts">${facts.map(f=>`<li><b>${f[0]}:</b> ${esc(f[1])}</li>`).join('')}</ul>${lendo?'':`<div style="font-size:24px;margin-top:4px">${starsH(b.rating)}</div>`}
+${ab?`<div class="bk-cols"><div><ul class="facts">${facts.map(f=>`<li><b>${f[0]}:</b> ${esc(f[1])}</li>`).join('')}</ul></div>
+<div><h2 class="hl">Por que parei:</h2>${b.stopWhy?`<p class="txt">${esc(b.stopWhy)}</p>`:`<p class="txt muted">Ainda não escrevi por que parei.</p>`}</div></div>`
+:`<div class="bk-cols"><div><ul class="facts">${facts.map(f=>`<li><b>${f[0]}:</b> ${esc(f[1])}</li>`).join('')}</ul>${lendo?'':`<div style="font-size:24px;margin-top:4px">${starsH(b.rating)}</div>`}
 ${b.synopsis?`<h2 class="hl">Resumo:</h2><p class="txt">${esc(b.synopsis)}</p>`:''}</div>
 <div><h2 class="hl">Minha experiência:</h2>${b.experience?`<p class="txt">${esc(b.experience)}</p>`:`<p class="txt muted">Ainda não escrevi nada aqui.</p>`}
-${ab&&b.stopWhy?`<h2 class="hl">Por que parei:</h2><p class="txt">${esc(b.stopWhy)}</p>`:''}
-<h2 class="hl">Humor do livro:</h2><p class="small muted" style="margin:0">${moodOf(b.mood)?`Durante a leitura me senti: <b>${moodOf(b.mood)[1]} ${moodOf(b.mood)[2].toLowerCase()}</b>`:'Como você mais se sentiu lendo este livro?'}</p>${moodPick(b.mood,'bmood')}
+<h2 class="hl">Humor do livro:</h2><p class="small muted" style="margin:0">${moodOf(b.mood)?`Durante a leitura me senti: <b>${moodOf(b.mood)[1]} ${moodOf(b.mood)[2].toLowerCase()}</b>`:'Toque na carinha que mostra como você mais se sentiu lendo este livro.'}</p>${moodPick(b.mood,'bmood')}
 ${first?`<div class="first-img">${shaped(first)}</div>`:''}</div></div>
 ${(b.quotes||[]).map(q=>`<blockquote class="q">“${esc(q)}”</blockquote>`).join('')}
-${rest.length?`<div class="gal">${rest.map(shaped).join('')}</div>`:''}
+${rest.length?`<div class="gal">${rest.map(shaped).join('')}</div>`:''}`}
 ${suggestions(b)}
 ${lendo?`<div class="prog"><p class="small" style="margin:0 0 10px">Vá guardando aqui o que acontece durante a leitura. Quando terminar, a página fica pronta.</p><div class="acts" style="margin-top:0"><button class="btn soft" data-act="more">${MIC} Anotar experiência</button><button class="btn soft" data-act="addquote">“ Citação</button><button class="btn soft" data-act="addimgs" data-id="${esc(b.id)}">Fotos</button></div><button class="btn" data-act="finish" style="width:100%;margin-top:12px">Terminei este livro!</button><button class="link" data-act="abandon" style="display:block;margin:6px auto 0">Abandonei este livro</button></div>`:''}
 ${ab?`<div class="prog"><p class="small" style="margin:0 0 10px">Este livro está no cemitério dos livros. Se quiser dar outra chance, ele volta para a estante como “lendo agora”.</p><div class="acts" style="margin-top:0"><button class="btn" data-act="resume" data-id="${esc(b.id)}">Retomar leitura</button><button class="btn soft" data-act="stopedit" data-id="${esc(b.id)}">Por que parei</button></div></div>`:''}
-<div class="acts">${lendo?'':`<button class="btn" data-act="more">Anotar experiência</button><button class="btn soft" data-act="addquote">“ Citação</button><button class="btn soft" data-act="addimgs" data-id="${esc(b.id)}">Fotos</button>`}<button class="btn ghost" data-act="edit">Editar</button><button class="btn ghost" data-act="del">Apagar</button></div>
+<div class="acts">${lendo||ab?'':`<button class="btn" data-act="more">Anotar experiência</button><button class="btn soft" data-act="addquote">“ Citação</button><button class="btn soft" data-act="addimgs" data-id="${esc(b.id)}">Fotos</button>`}<button class="btn ghost" data-act="edit">Editar</button><button class="btn ghost" data-act="del">Apagar</button></div>
 </section>`}
 function suggestions(b){const out=[];if(!isRead(b)||+b.year!==st.year)return'';const bd=bingoData();const used=new Set(Object.values(bd.marks));
-  if(!used.has(b.id)){const hint=new Set(b.bingoHints||[]);if(num(b.pages)>500)hint.add(4);if(num(b.days)===1)hint.add(24);if(String(b.title||'').replace(ART,'').trim().split(/\s+/).length===1)hint.add(19);
+  if(isOn('bingo')&&!used.has(b.id)){const hint=new Set(b.bingoHints||[]);if(num(b.pages)>500)hint.add(4);if(num(b.days)===1)hint.add(24);if(String(b.title||'').replace(ART,'').trim().split(/\s+/).length===1)hint.add(19);
     [...hint].filter(i=>i!==12&&!(bd.marks[i]&&byId(bd.marks[i]))).slice(0,4).forEach(i=>out.push(`<button class="pi" data-act="sugbingo" data-i="${i}"><span><b>Bingo: ${esc(bd.cells[i])}</b><small>Toque para marcar este quadrado</small></span></button>`))}
-  const L=letterOf(b.title),al=gs('alpha')||{};if(L&&/[A-Z]/.test(L)&&!(al[L]&&byId(al[L]))&&!Object.values(al).includes(b.id))out.push(`<button class="pi" data-act="sugalpha" data-l="${L}"><span><b>Alfabeto: letra ${L}</b><small>A letra ${L} ainda está vazia</small></span></button>`);
+  const L=letterOf(b.title),al=gs('alpha')||{};if(isOn('alfa')&&L&&/[A-Z]/.test(L)&&!(al[L]&&byId(al[L]))&&!Object.values(al).includes(b.id))out.push(`<button class="pi" data-act="sugalpha" data-l="${L}"><span><b>Alfabeto: letra ${L}</b><small>A letra ${L} ainda está vazia</small></span></button>`);
   const bs=gs('best')||{},m=+b.month;if(!(bs[m]&&byId(bs[m]))&&(+b.rating||0)>=4)out.push(`<button class="pi" data-act="sugbest" data-m="${m}"><span><b>Melhor leitura de ${MES[m-1].toLowerCase()}</b><small>${MES[m-1]} ainda não tem favorito</small></span></button>`);
+  if(isOn('brasil')){const set=gs('brasil')||{};if(!Object.values(set).includes(b.id))ufGuess(b).filter(u=>!(set[u]&&byId(set[u]))).slice(0,2).forEach(u=>{const s=UFS.find(x=>x[0]===u);out.push(`<button class="pi" data-act="sugUf" data-uf="${u}"><span><b>Lendo o Brasil: ${esc(s[1])}</b><small>A história cita ${esc(s[1])}. Toque para pintar o estado</small></span></button>`)})}
+  if(isOn('gen12')&&g1(b)){const set=gs('gen12')||{};const taken=Object.entries(set).filter(([mm,id])=>+mm!==m&&byId(id)).map(([,id])=>normT(g1(byId(id))));
+    if(!(set[m]&&byId(set[m]))&&!taken.includes(normT(g1(b))))out.push(`<button class="pi" data-act="sugG12" data-m="${m}"><span><b>12 gêneros: ${esc(g1(b))} em ${MES[m-1].toLowerCase()}</b><small>${MES[m-1]} ainda não tem gênero</small></span></button>`)}
+  if(isOn('cores')){const k=corOf(b),set=gs('cores')||{};const c=CORES.find(x=>x[0]===k);if(c&&!(set[k]&&byId(set[k]))&&!Object.values(set).includes(b.id))out.push(`<button class="pi" data-act="sugCor" data-k="${k}"><span><b>Cores: faixa ${c[1].toLowerCase()}</b><small>A capa parece ${c[1].toLowerCase()}. Toque para pintar o arco-íris</small></span></button>`)}
   return out.length?`<div class="sug"><h2 class="hl" style="margin-top:0">Sugestões de desafios</h2><p class="small muted" style="margin:0 0 8px">Nada é marcado sozinho. Toque no que quiser usar.</p><div class="plist">${out.join('')}</div></div>`:''}
 function micBtn(t){return `<p class="small muted" style="margin:0">Para falar em vez de digitar, toque no microfone do teclado.</p>`}
 function fmtSel(v,id){const opts=FORMATS.includes(v)||!v?FORMATS:[v,...FORMATS];return `<select ${id?`id="${id}"`:'name="format"'}><option value="">Escolha…</option>${opts.map(f=>`<option ${f===v?'selected':''}>${esc(f)}</option>`).join('')}</select>`}
@@ -641,9 +694,83 @@ ${d._new&&d._gb?'<p class="banner">Preenchi com os dados que encontrei do livro.
 <button type="button" class="cv" data-act="pickimgs" style="aspect-ratio:1;border:1.5px dashed var(--line);border-radius:10px;background:var(--card)">+ fotos</button></div></div>
 <div class="acts"><button class="btn" type="button" data-act="save">Salvar página</button><button class="btn ghost" type="button" data-act="cancel">Cancelar</button></div>
 </form></section>`}
-function vCh(){const T={bingo:'Bingo',alfa:'Alfabeto'};if(!T[st.ch])st.ch='bingo';
-  const tabs=`<div class="tabs">${Object.entries(T).map(([k,v])=>`<button class="chip" data-act="ch" data-t="${k}" aria-current="${st.ch===k}">${v}</button>`).join('')}</div>`;
-  return tabs+({bingo:vBingo,alfa:vAlfa}[st.ch])()}
+/* desafios: ela escolhe quais quer fazer em cada ano */
+const CHS={bingo:['Bingo','Bingo literário','Uma cartela de 25 quadrados para personalizar.'],alfa:['Alfabeto','Desafio do alfabeto','Um livro para cada letra, de A a Z.'],
+  brasil:['Lendo o Brasil','Lendo o Brasil','Um livro de cada estado. O mapa vai se pintando.'],tris:['Livrotris','Livrotris','A cada 50 páginas lidas, um quadradinho, até encher a tela.'],
+  gen12:['12 gêneros','12 gêneros em 12 meses','Um gênero diferente em cada mês do ano.'],cores:['Cores','Desafio das cores','Uma capa de cada cor do arco-íris.']};
+function chSel(){const v=(S.chsel||{})[st.year];return Array.isArray(v)?v.filter(k=>CHS[k]):['bingo','alfa']}
+const isOn=k=>chSel().includes(k);
+function vCh(){const sel=chSel();if(!sel.includes(st.ch))st.ch=sel[0]||'';
+  const tabs=`<div class="tabs">${sel.map(k=>`<button class="chip" data-act="ch" data-t="${k}" aria-current="${st.ch===k}">${CHS[k][0]}</button>`).join('')}<button class="chip" data-act="chpick" style="border-style:dashed">+ Escolher desafios</button></div>`;
+  if(!sel.length)return tabs+`<section class="sheet"><div class="blob"></div><p class="kicker">desafios de</p><h1 class="disp">${st.year}</h1><div class="empty"><p class="muted">Nenhum desafio escolhido para ${st.year} ainda.</p><button class="btn" data-act="chpick">Escolher meus desafios</button></div></section>`;
+  return tabs+({bingo:vBingo,alfa:vAlfa,brasil:vBrasil,tris:vTris,gen12:vGen12,cores:vCores}[st.ch])()}
+/* Lendo o Brasil: mapa em quadradinhos (linha, coluna) */
+const UFS=[['RR','Roraima','Boa Vista',0,1],['AP','Amapá','Macapá',0,3],['AM','Amazonas','Manaus',1,1],['PA','Pará','',1,3],['MA','Maranhão','São Luís',1,4],['CE','Ceará','Fortaleza',1,5],['RN','Rio Grande do Norte','',1,6],
+  ['AC','Acre','Rio Branco',2,0],['RO','Rondônia','Porto Velho',2,1],['MT','Mato Grosso','Cuiabá',2,2],['TO','Tocantins','',2,3],['PI','Piauí','Teresina',2,4],['PE','Pernambuco','Recife',2,5],['PB','Paraíba','João Pessoa',2,6],['AL','Alagoas','Maceió',2,7],
+  ['MS','Mato Grosso do Sul','Campo Grande',3,2],['GO','Goiás','Goiânia',3,3],['DF','Distrito Federal','Brasília',3,4],['BA','Bahia','Salvador',3,5],['SE','Sergipe','Aracaju',3,6],
+  ['SP','São Paulo','',4,3],['MG','Minas Gerais','Belo Horizonte',4,4],['ES','Espírito Santo','',4,5],['PR','Paraná','Curitiba',5,3],['RJ','Rio de Janeiro','',5,4],['SC','Santa Catarina','Florianópolis',6,3],['RS','Rio Grande do Sul','Porto Alegre',7,2]];
+const UFX={RJ:'carioca|fluminense',SP:'paulista|paulistano',MG:'mineir[oa]',RS:'gaúch[oa]',BA:'baian[oa]',PE:'pernambucan[oa]',CE:'cearense',AM:'amazonense',PA:'paraense',GO:'goian[oa]',PR:'paranaense',MA:'maranhense',PB:'paraiban[oa]',PI:'piauiense',AL:'alagoan[oa]',SE:'sergipan[oa]',SC:'catarinense',ES:'capixaba',RN:'potiguar',AC:'acrean[oa]',TO:'tocantinense',RO:'rondoniense',MS:'sul-mato-grossense',MT:'mato-grossense'};
+function ufGuess(b){const t=' '+[b.title,b.synopsis,(b.tropes||[]).join(' ')].join(' ')+' ';const out=[];
+  for(const[uf,nm,cap]of UFS){const alts=[nm,cap].filter(Boolean).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(UFX[uf])alts.push(UFX[uf]);
+    const re=new RegExp('(^|[^\\p{L}])('+alts.join('|')+')(?=[^\\p{L}]|$)','iu');if(re.test(t))out.push(uf)}
+  return out.filter(u=>!(u==='MT'&&out.includes('MS'))&&!(u==='RN'&&out.includes('RS')&&!/Rio Grande do Norte/i.test(t)))}
+function vBrasil(){const set=gs('brasil')||{},R=yb().filter(isRead);const done=UFS.filter(u=>set[u[0]]&&byId(set[u[0]]));
+  return `<section class="sheet"><div class="blob"></div><p class="kicker">desafio</p><h1 class="disp">Lendo o Brasil</h1><p class="coq-sub">Um livro de cada estado: ${done.length} de 27.</p>
+<div class="br-map">${UFS.map(([uf,nm,,r,c])=>{const b=set[uf]&&byId(set[uf]);return `<button class="uf ${b?'on':''}" style="grid-row:${r+1};grid-column:${c+1};${b?`--bc:${col(b)}`:''}" data-act="uf" data-uf="${uf}" aria-label="${nm}${b?': '+esc(b.title):''}">${uf}</button>`}).join('')}</div>
+<div class="br-list">${done.length?done.map(([uf,nm])=>{const b=byId(set[uf]);return `<button class="ix" data-act="uf" data-uf="${uf}"><b><span class="badge">${uf}</span> ${esc(b.title)}</b><br><small>${esc(nm)}</small></button>`}).join(''):'<p class="small muted" style="text-align:center">Toque num estado para escolher o livro. Na página de cada livro aparece a sugestão quando a história cita um estado ou capital.</p>'}</div></section>`}
+/* Livrotris: 50 páginas = 1 quadradinho */
+const TW=10,TH=18,TPP=50;
+function trisBlocks(){const R=yb().filter(isRead).sort((a,b)=>String(a.end||'').localeCompare(String(b.end||'')));const out=[];R.forEach(b=>{const n=Math.floor((num(b.pages)||0)/TPP);for(let i=0;i<n;i++)out.push(b)});return out}
+function vTris(){const bl=trisBlocks(),tot=TW*TH,n=Math.min(bl.length,tot),pages=yb().filter(isRead).reduce((a,b)=>a+(num(b.pages)||0),0),rows=Math.floor(n/TW);
+  let cells='';for(let i=0;i<tot;i++){const r=TH-1-Math.floor(i/TW),c=i%TW,b=bl[i];cells+=`<i style="grid-row:${r+1};grid-column:${c+1};${b?`background:${col(b)}`:''}" class="${b?'on':''}" ${b?`title="${esc(b.title)}"`:''}></i>`}
+  return `<section class="sheet"><div class="blob"></div><p class="kicker">desafio</p><h1 class="disp">Livrotris</h1><p class="coq-sub">A cada ${TPP} páginas lidas, um quadradinho na cor da capa. ${n} de ${tot}${n<tot?` · faltam ${((tot-n)*TPP).toLocaleString('pt-BR')} páginas`:' · tela cheia!'}</p>
+<div class="tris">${cells}</div><p class="bingo-msg">${rows?`${rows} ${rows>1?'linhas completas':'linha completa'}`:'Nenhuma linha completa ainda'} · ${pages.toLocaleString('pt-BR')} páginas em ${st.year}</p>
+<p class="small muted" style="text-align:center;margin-top:8px">Os quadradinhos saem sozinhos das páginas dos livros que você terminou.</p></section>`}
+/* 12 gêneros em 12 meses */
+const g1=b=>String(b&&b.genre||'').split(/[\/,]/)[0].trim();
+function vGen12(){const set=gs('gen12')||{};const used={};MES.forEach((_,i)=>{const b=set[i+1]&&byId(set[i+1]);if(b){const g=normT(g1(b));used[g]=(used[g]||0)+1}});
+  const okN=MES.filter((_,i)=>{const b=set[i+1]&&byId(set[i+1]);return b&&g1(b)&&used[normT(g1(b))]===1}).length;
+  return `<section class="sheet"><div class="blob"></div><p class="kicker">desafio dos</p><h1 class="disp">12 gêneros em 12 meses</h1><p class="coq-sub">Um gênero diferente por mês: ${okN} de 12.</p>
+<div class="best">${MES.map((x,i)=>{const b=set[i+1]&&byId(set[i+1]);const rep=b&&used[normT(g1(b))]>1;return `<button class="bs" data-act="g12" data-m="${i+1}"><span class="lab">${x}</span>${b?(safeSrc(b.cover&&b.cover.src)?`<img src="${esc(safeSrc(b.cover.src))}" alt="${esc(b.title)}">`:`<div class="slot ph" style="--bc:${col(b)}">${esc(b.title)}</div>`):'<div class="slot"></div>'}<small class="g12 ${rep?'rep':''}">${b?esc(g1(b)||'sem gênero')+(rep?' · repetido':''):'—'}</small></button>`}).join('')}</div>
+<p class="small muted" style="text-align:center;margin-top:12px">Toque no mês para escolher o livro. O gênero vem da página do livro.</p></section>`}
+/* desafio das cores */
+const CORES=[['vermelho','Vermelho','#C8463D'],['laranja','Laranja','#E07A2E'],['amarelo','Amarelo','#E8B23A'],['verde','Verde','#5E9A4E'],['azul','Azul','#3B7FB8'],['anil','Anil','#3D4F9E'],['violeta','Violeta','#8A5A9E']];
+function corOf(b){const h0=hex(b&&b.color);if(!h0)return'';const n=parseInt(h0.slice(1),16);const[h,s]=rgb2hsl(n>>16,(n>>8)&255,n&255);if(s<.2)return'';const d=h*360;
+  return d<15||d>=340?'vermelho':d<42?'laranja':d<70?'amarelo':d<170?'verde':d<222?'azul':d<258?'anil':'violeta'}
+function vCores(){const set=gs('cores')||{};const n=CORES.filter(c=>set[c[0]]&&byId(set[c[0]])).length;
+  const arcs=CORES.map(([k,,c],i)=>{const r=120-i*13,on=set[k]&&byId(set[k]);return `<path d="M${140-r} 140A${r} ${r} 0 0 1 ${140+r} 140" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" ${on?'':'stroke-dasharray="3 6" opacity=".35"'}/>`}).join('');
+  return `<section class="sheet"><div class="blob"></div><p class="kicker">desafio das</p><h1 class="disp">Cores</h1><p class="coq-sub">Uma capa de cada cor do arco-íris: ${n} de 7.</p>
+<svg class="rainbow" viewBox="0 0 280 150" role="img" aria-label="Arco-íris com ${n} de 7 cores">${arcs}</svg>
+<div class="cores">${CORES.map(([k,l,c])=>{const b=set[k]&&byId(set[k]);return `<button class="cor" data-act="cor" data-k="${k}" style="--c:${c}"><i></i>${b?cover(b):'<div class="slot"></div>'}<small>${l}</small></button>`}).join('')}</div>
+<p class="small muted" style="text-align:center;margin-top:12px">Toque numa cor para escolher o livro. Na página do livro aparece a sugestão de cor pela capa.</p></section>`}
+/* medalhas: ganhas sozinhas quando ela completa algo que ela mesma marcou */
+const MEDAL='<svg class="medal" viewBox="0 0 80 100" aria-hidden="true"><path d="M22 2h15l7 32H29z" fill="var(--coral)"/><path d="M43 2h15L51 34H36z" fill="var(--terra)"/><circle cx="40" cy="64" r="29" fill="#E8B23A" stroke="#C9822A" stroke-width="4"/><circle cx="40" cy="64" r="21" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><path d="m40 49 4.6 9.6 10.4 1.2-7.7 7.1 2.1 10.4L40 72.1l-9.4 5.2 2.1-10.4-7.7-7.1 10.4-1.2z" fill="#fff"/></svg>';
+function medalsOf(y){const old=st.year;st.year=y;const out=[];try{
+  const R=yb().filter(isRead),goal=+gs('goal')||50;if(R.length>=goal)out.push(['goal',`A meta de livros de ${y} foi concluída`,`${R.length} livros lidos`]);
+  const bd=gs('bingo');if(bd&&Array.isArray(bd.cells)){const on=i=>i===12||(bd.marks&&bd.marks[i]&&byId(bd.marks[i]));const L=[];for(let i=0;i<5;i++){L.push([0,1,2,3,4].map(j=>i*5+j));L.push([0,1,2,3,4].map(j=>j*5+i))}L.push([0,6,12,18,24],[4,8,12,16,20]);
+    if(L.some(l=>l.every(on)))out.push(['bingo1',`Primeiro BINGO de ${y}`,'Uma linha completa na cartela']);if([...Array(25).keys()].every(on))out.push(['bingo',`Cartela do bingo completa em ${y}`,'Os 25 quadrados']);}
+  const al=gs('alpha')||{};if([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].every(L=>al[L]&&byId(al[L])))out.push(['alfa',`Desafio do Alfabeto concluído em ${y}`,'De A a Z']);
+  const brs=gs('brasil')||{};if(UFS.every(u=>brs[u[0]]&&byId(brs[u[0]])))out.push(['brasil',`Lendo o Brasil concluído em ${y}`,'Os 27 estados']);
+  if(trisBlocks().length>=TW*TH)out.push(['tris',`Livrotris completo em ${y}`,'A tela inteira cheia']);
+  const g=gs('gen12')||{};const gs12=MES.map((_,i)=>{const b=g[i+1]&&byId(g[i+1]);return b&&normT(g1(b))});if(gs12.every(Boolean)&&new Set(gs12).size===12)out.push(['gen12',`12 gêneros em 12 meses concluído em ${y}`,'Um gênero por mês']);
+  const cs=gs('cores')||{};if(CORES.every(c=>cs[c[0]]&&byId(cs[c[0]])))out.push(['cores',`Desafio das cores concluído em ${y}`,'O arco-íris completo']);
+  }finally{st.year=old}return out.map(([k,t,s])=>({k:k+'-'+y,t,s,y}))}
+function medalList(){return Array.isArray(S.medals)?S.medals.filter(x=>x&&x.k&&x.t):[]}
+let synced=false,medalBusy=false;
+function checkMedals(){if(!synced||!uid||medalBusy)return;const have=new Set(medalList().map(x=>x.k));const ys=years().filter(y=>y<=now.getFullYear());
+  const fresh=[];ys.forEach(y=>medalsOf(y).forEach(m=>{if(!have.has(m.k)){have.add(m.k);fresh.push({k:m.k,t:m.t,s:m.s,date:today()})}}));
+  if(!fresh.length)return;S.medals=[...medalList(),...fresh];saveS();medalBusy=true;
+  const show=()=>{if(!sheet.hidden||['add','edit'].includes(st.view)){setTimeout(show,1500);return}medalBusy=false;openSheet(fresh.length>1?'Novas medalhas!':'Nova medalha!',`<div class="celebrate">${fresh.map(m=>`<div class="mdl">${MEDAL}<b>${esc(m.t)}</b><small>${esc(m.s)}</small></div>`).join('')}<p class="small muted">Fica guardada no seu perfil.</p><div class="acts"><button class="btn" data-act="close">Que alegria!</button><button class="btn ghost" data-act="medals">Ver no perfil</button></div></div>`)};setTimeout(show,400)}
+/* perfil */
+function prof(){return S.profile&&typeof S.profile==='object'?S.profile:{}}
+function avatar(cls=''){const p=prof(),s=safeSrc(p.photo&&p.photo.src);return s?`<img class="av ${cls}" src="${esc(s)}" alt="Foto de perfil">`:`<span class="av ${cls}" aria-hidden="true">${esc((p.name||'?').trim().charAt(0).toUpperCase()||'?')}</span>`}
+function vProfile(){const p=prof(),M=medalList().slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  return `<section class="sheet"><div class="blob"></div><p class="kicker">meu</p><h1 class="disp">Perfil</h1>
+<div class="prof"><button class="avb" data-act="profphoto" aria-label="Trocar foto de perfil">${avatar('avbig')}<span>trocar foto</span></button>
+<label class="f" style="flex:1"><span style="font-weight:700;font-size:14px">Meu nome</span><input type="text" id="prof-name" value="${esc(p.name||'')}" placeholder="Como quer ser chamada?" autocomplete="nickname" maxlength="40"></label></div>
+<h2 class="h2">Minhas medalhas</h2>
+${M.length?`<div class="medals">${M.map(m=>`<div class="mdl">${MEDAL}<b>${esc(m.t)}</b><small>${m.date?'Ganha em '+br(m.date):''}</small></div>`).join('')}</div>`
+  :`<p class="muted">Ainda nenhuma. Bata a meta do ano ou complete um desafio para ganhar a primeira.</p>`}</section>`}
 function vBestTab(){const T={best:'Melhores do ano',battle:'Batalha'};if(!T[st.bt])st.bt='best';
   return `<div class="tabs">${Object.entries(T).map(([k,v])=>`<button class="chip" data-act="bt" data-t="${k}" aria-current="${st.bt===k}">${v}</button>`).join('')}<button class="chip" data-act="year" data-d="-1" aria-label="Ano anterior" style="margin-left:auto">‹</button><button class="chip" data-act="year" data-d="1" aria-label="Próximo ano">›</button></div>`+(st.bt==='battle'?vBattle():vBest())}
 function bingoData(){let d=gs('bingo');if(!d||!Array.isArray(d.cells)||d.cells.length!==25)d={cells:[...BINGO],marks:{}};d.marks=d.marks||{};return d}
@@ -727,7 +854,7 @@ function vToday(){const y=st.dy,m=st.dm,D=dailyMap(),t=today(),tv=D[t],nd=new Da
   const mon=`${y}-${pad(m)}-`,nm=daysRead(mon),ny=daysRead(y+'-'),sk=streak(),lendo=books.filter(b=>b.status==='lendo');
   const passed=(y===now.getFullYear()&&m===now.getMonth()+1)?now.getDate():(new Date(y,m-1,1)>now?0:nd);
   return `<section class="sheet"><div class="blob"></div><p class="kicker">minha leitura de</p><h1 class="disp">Hoje</h1>
-<p class="muted" style="margin:6px 0 0">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p>
+<p class="muted" style="margin:6px 0 0">${prof().name?`Oi, ${esc(prof().name.split(' ')[0])}! `:''}${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p>
 <div class="today-q"><button class="btn" data-act="todayset" data-v="1" aria-pressed="${tv===1}">📖 Li hoje</button><button class="btn no" data-act="todayset" data-v="0" aria-pressed="${tv===0}">Hoje não li</button></div>
 ${sk>1?`<p class="small" style="text-align:center;margin:8px 0 0"><b>${sk} dias seguidos</b> lendo. Que fase!</p>`:''}
 ${lendo.length?`<h2 class="h2">Lendo agora</h2><div class="reading">${lendo.map(b=>`<button class="rc" data-act="book" data-id="${esc(b.id)}">${cover(b)}<div><b>${esc(b.title)}</b><small class="muted">${b.start?'desde '+br(b.start)+' · dia '+dayN(b):esc(b.author)}</small></div></button>`).join('')}</div>`:''}</section>
@@ -780,11 +907,12 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.prev
 function render(){
   let h;document.body.classList.toggle('out',!uid||authMode==='newpass');if(!ready)h='<div class="loading"><div class="spin" style="margin:0 auto 12px"></div>Abrindo seu diário…</div>';
   else if(!uid||authMode==='newpass')h=vLogin();
-  else{const V={today:vToday,home:vHome,month:vMonth,book:vBook,add:vAdd,edit:vEdit,ch:vCh,photos:vPhotos,tbr:vTbr,aband:vAband,quotes:vQuotes,best:vBestTab,loans:vLoans,prev:vPrev};h=MENUB+(V[st.view]||vToday)()}
+  else{const V={today:vToday,home:vHome,month:vMonth,book:vBook,add:vAdd,edit:vEdit,ch:vCh,photos:vPhotos,tbr:vTbr,aband:vAband,quotes:vQuotes,best:vBestTab,loans:vLoans,prev:vPrev,profile:vProfile};h=MENUB+(V[st.view]||vToday)()}
   app.innerHTML=h;
   const tab={book:'home',month:'home',edit:'add'}[st.view]||st.view;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab));
   const key=st.view+':'+st.book+':'+st.month;if(key!==lastKey){window.scrollTo(0,0);lastKey=key}
   const cur=app.querySelector('.chip[aria-current=true]');if(cur)cur.scrollIntoView({inline:'center',block:'nearest'});
+  if(ready&&uid)checkMedals();
 }
 function soft(){if(['add','edit'].includes(st.view))return;const a=document.activeElement;if(a&&a.matches('input,textarea'))return;render()}
 function go(v,extra){Object.assign(st,{view:v},extra||{});closeSheet();render()}
@@ -853,7 +981,9 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   case 'goto':go(d.v);break;
   case 'menu':{const ab=books.filter(b=>b.status==='abandonado').length,qn=books.reduce((a,b)=>a+(b.quotes||[]).length,0);
     const mi=(v,tt,s)=>`<button class="pi" data-act="goto" data-v="${v}"><span><b>${tt}</b><small>${s}</small></span></button>`;
-    openSheet('Menu',`<div class="plist menu"><p class="sep" style="margin-top:0">Meu diário</p>
+    const nm=medalList().length;
+    openSheet('Menu',`<div class="plist menu"><button class="pi profi" data-act="goto" data-v="profile">${avatar()}<span><b>${esc(prof().name||'Meu perfil')}</b><small>${nm?`${nm} ${nm>1?'medalhas':'medalha'} · nome e foto`:'Nome, foto e medalhas'}</small></span></button>
+<p class="sep">Meu diário</p>
 ${mi('aband','Abandonei',ab?`${ab} ${ab>1?'livros':'livro'} no cemitério dos livros`:'Os livros que ficaram pelo caminho')}
 ${mi('quotes','Minhas citações favoritas',qn?`${qn} ${qn>1?'citações guardadas':'citação guardada'}`:'Todas as citações dos seus livros')}
 ${mi('best','Melhores do ano e batalha','Um favorito por mês e o grande ganhador')}
@@ -864,7 +994,8 @@ ${mi('month','Meses','O mural de capas de cada mês')}
 <p class="sep">Conta e backup</p><p class="small muted" style="margin:0 0 6px">Conectada como <b>${esc(userEmail)}</b>. Seus livros ficam guardados na nuvem.</p>
 <button class="pi" data-act="bkmake"><span><b>Fazer backup</b><small>Salva um arquivo com livros, desafios e fotos</small></span></button>
 <button class="pi" data-act="bkimport"><span><b>Importar backup</b><small>Traz livros de um arquivo de backup ou do app antigo</small></span></button>
-<button class="pi" data-act="logout"><span><b>Sair da conta</b><small>Seus livros continuam guardados</small></span></button></div>`);break}
+<button class="pi" data-act="logout"><span><b>Sair da conta</b><small>Seus livros continuam guardados</small></span></button>
+<p class="small muted" style="text-align:center;margin:8px 0 0">Versão ${APPV} do app</p></div>`);break}
   case 'bkmake':openSheet('Fazer backup',`<div class="f"><p class="small" style="margin:0">Junto todos os livros, desafios e fotos num arquivo. Com muitas fotos pode levar um minutinho.</p><p class="small muted" id="bk-st" style="margin:0"></p><div class="bar prog2"><i id="bk-bar" style="width:0%"></i></div></div>`);
     try{bk=await makeBackup(true,(n,tot)=>{const x=$('#bk-bar'),y=$('#bk-st');if(x)x.style.width=Math.round(n/tot*100)+'%';if(y)y.textContent=`Fotos: ${n} de ${tot}`});
       openSheet('Backup pronto',`<div class="f"><p class="small" style="margin:0">${books.length} livros. Toque em Salvar e escolha "Salvar em Arquivos" para guardar no iPhone.</p><button class="btn" data-act="bksave">Salvar arquivo</button></div>`)}catch(err){closeSheet();toast('Não consegui fazer o backup. Confira a internet.')}break;
@@ -893,6 +1024,19 @@ ${mi('month','Meses','O mural de capas de cada mês')}
   case 'addimgs':{const target=d.id;const choose=id=>{closeSheet();fileMode={kind:'bookimgs',id};fi.multiple=true;fi.value='';fi.click()};if(target)choose(target);else pickBook('Fotos para qual livro?',yb(),choose);break}
   case 'ch':st.ch=d.t;st.bingoEdit=false;render();break;
   case 'bt':st.bt=d.t;render();break;
+  case 'chpick':{const sel=chSel();openSheet('Meus desafios de '+st.year,`<p class="small muted" style="margin:0 0 10px">Toque para ligar ou desligar. Dá para mudar quando quiser; o que já foi marcado fica guardado.</p><div class="plist">${Object.entries(CHS).map(([k,v])=>`<button class="pi ${sel.includes(k)?'sel':''}" data-act="chtog" data-k="${k}" aria-pressed="${sel.includes(k)}"><span><b>${sel.includes(k)?'✓ ':''}${v[1]}</b><small>${v[2]}</small></span></button>`).join('')}</div><div class="acts"><button class="btn" data-act="close">Pronto</button></div>`);break}
+  case 'chtog':{let sel=chSel();sel=sel.includes(d.k)?sel.filter(x=>x!==d.k):[...Object.keys(CHS).filter(k=>sel.includes(k)||k===d.k)];S.chsel={...(S.chsel||{}),[st.year]:sel};saveS();if(sel.includes(d.k))st.ch=d.k;
+    t.classList.toggle('sel',sel.includes(d.k));t.setAttribute('aria-pressed',sel.includes(d.k));t.querySelector('b').textContent=(sel.includes(d.k)?'✓ ':'')+CHS[d.k][1];render();break}
+  case 'uf':{const uf=d.uf,s=UFS.find(x=>x[0]===uf),set0=gs('brasil')||{},R=yb().filter(isRead);const match=R.filter(b=>ufGuess(b).includes(uf));
+    pickBook(s[1],match,id=>{const set=JSON.parse(JSON.stringify(gs('brasil')||{}));if(id==='__clear')delete set[uf];else{for(const k in set)if(set[k]===id)delete set[k];set[uf]=id}ss('brasil',set);closeSheet();render()},{extra:set0[uf]?[{id:'__clear',label:'Deixar o estado vazio'}]:[],sel:set0[uf],rest:R.filter(b=>!match.includes(b)),top:match.length?'':`<p class="small muted" style="margin-top:0">Escolha o livro que se passa em ${esc(s[1])} ou é de um autor de lá.</p>`});break}
+  case 'g12':{const m=+d.m,set0=gs('gen12')||{},R=yb().filter(isRead);pickBook('12 gêneros: '+MES[m-1],R.filter(b=>+b.month===m),id=>{const set=JSON.parse(JSON.stringify(gs('gen12')||{}));if(id==='__clear')delete set[m];else set[m]=id;ss('gen12',set);closeSheet();render()},{extra:set0[m]?[{id:'__clear',label:'Deixar o mês vazio'}]:[],sel:set0[m],rest:R.filter(b=>+b.month!==m)});break}
+  case 'cor':{const k=d.k,c=CORES.find(x=>x[0]===k),set0=gs('cores')||{},R=yb().filter(isRead);const match=R.filter(b=>corOf(b)===k);
+    pickBook('Cor: '+c[1],match,id=>{const set=JSON.parse(JSON.stringify(gs('cores')||{}));if(id==='__clear')delete set[k];else{for(const x in set)if(set[x]===id)delete set[x];set[k]=id}ss('cores',set);closeSheet();render()},{extra:set0[k]?[{id:'__clear',label:'Deixar a cor vazia'}]:[],sel:set0[k],rest:R.filter(b=>!match.includes(b))});break}
+  case 'sugUf':{const set=JSON.parse(JSON.stringify(gs('brasil')||{}));set[d.uf]=st.book;ss('brasil',set);render();toast('Estado pintado no mapa!');break}
+  case 'sugG12':{const set=JSON.parse(JSON.stringify(gs('gen12')||{}));set[d.m]=st.book;ss('gen12',set);render();toast('Gênero do mês escolhido!');break}
+  case 'sugCor':{const set=JSON.parse(JSON.stringify(gs('cores')||{}));set[d.k]=st.book;ss('cores',set);render();toast('Cor pintada no arco-íris!');break}
+  case 'medals':go('profile');break;
+  case 'profphoto':fileMode={kind:'profile'};fi.multiple=false;fi.value='';fi.click();break;
   case 'bingo':{const bd=bingoData(),i=+d.i;pickBook('Marcar quadrado',yb(),id=>{if(id==='__clear')delete bd.marks[i];else bd.marks[i]=id;ss('bingo',bd);closeSheet();render()},{top:`<p class="small" style="margin-top:0"><b>${esc(bd.cells[i])}</b></p>`,extra:bd.marks[i]?[{id:'__clear',label:'Desmarcar este quadrado'}]:[],sel:bd.marks[i]});break}
   case 'bingoedit':{if(st.bingoEdit){const bd=bingoData();app.querySelectorAll('textarea[data-cell]').forEach(x=>{bd.cells[+x.dataset.cell]=x.value.trim()||BINGO[+x.dataset.cell]});ss('bingo',bd)}st.bingoEdit=!st.bingoEdit;render();break}
   case 'bingoreset':{const bd=bingoData();bd.cells=[...BINGO];ss('bingo',bd);st.bingoEdit=false;render();break}
@@ -914,7 +1058,8 @@ ${mi('month','Meses','O mural de capas de cada mês')}
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet();if(e.key==='Enter'&&e.target.id==='ai-title'){e.preventDefault();const b=app.querySelector('[data-act=gb]');if(b)b.click()}
   if(e.key==='Enter'&&e.target.id==='tbr-q'){e.preventDefault();const b=app.querySelector('[data-act=tbrsearch]');if(b)b.click()}});
-document.addEventListener('change',e=>{if(e.target.name==='status'&&e.target.closest('#bf')){const fs=$('#f-stop');if(fs)fs.hidden=e.target.value!=='abandonado'}
+document.addEventListener('change',e=>{if(e.target.id==='prof-name'){S.profile={...prof(),name:e.target.value.trim().slice(0,40)};saveS();render();toast('Nome guardado!')}
+  if(e.target.name==='status'&&e.target.closest('#bf')){const fs=$('#f-stop');if(fs)fs.hidden=e.target.value!=='abandonado'}
   if(e.target.id==='ai-status'){const en=$('#ai-end');if(en){en.disabled=e.target.value==='lendo';if(!en.disabled&&!en.value)en.value=today()}}if(e.target.id==='goal'){const v=Math.max(1,Math.min(999,parseInt(e.target.value)||50));ss('goal',v);render()}});
 fj.addEventListener('change',async()=>{const f=fj.files&&fj.files[0];if(!f)return;
   openSheet('Importando',`<div class="f"><p class="small" id="im-st" style="margin:0">Lendo o arquivo…</p><div class="bar prog2"><i id="im-bar" style="width:0%"></i></div><p class="small muted" style="margin:0">Não feche o app até terminar.</p></div>`);
@@ -922,7 +1067,8 @@ fj.addEventListener('change',async()=>{const f=fj.files&&fj.files[0];if(!f)retur
   catch(err){closeSheet();toast(err&&err.message&&!/^\{/.test(err.message)?err.message:'Não consegui importar esse arquivo.')}});
 fi.addEventListener('change',async()=>{const files=[...fi.files];if(!files.length||!fileMode)return;const fm=fileMode;fileMode=null;if(fm.kind!=='coverocr')toast('Guardando a foto…');
   if(fm.kind==='coverocr'){await coverSearch(files[0]);return}
-  try{if(fm.kind==='cover'){const r=await storeImage(files[0],true);draft.cover={src:r.src};draft.color=r.color;render()}
+  try{if(fm.kind==='profile'){const r=await storeImage(files[0],true);S.profile={...(S.profile||{}),photo:{src:r.src}};saveS();render()}
+    else if(fm.kind==='cover'){const r=await storeImage(files[0],true);draft.cover={src:r.src};draft.color=r.color;render()}
     else{const out=[];for(const f of files.slice(0,8)){const r=await storeImage(f,false);out.push({src:r.src})}
       const order=['heart','polaroid','circle','arch'];
       if(fm.kind==='draftimgs'){out.forEach((o,i)=>o.shape=order[(draft.images.length+i)%4]);draft.images.push(...out);render()}
@@ -934,9 +1080,9 @@ let booted=false;
 async function handleSession(session,force){const id=session&&session.user?session.user.id:null;
   if(authMode==='newpass'){ready=true;render();return}
   if(id===uid&&booted&&!force)return;booted=true;uid=id;if(session&&session.user)userEmail=session.user.email||userEmail;
-  if(!uid){books=[];S={};urlCache.clear();ready=true;render();return}
+  if(!uid){books=[];S={};synced=false;urlCache.clear();ready=true;render();return}
   loadUrlCache();cacheLoad();if(books.length){ready=true;render()}
-  try{await loadAll();note=''}catch(e){note=books.length?'Sem internet agora: mostrando o que estava salvo neste aparelho.':'Não consegui abrir seus livros. Confira a internet e abra o app de novo.'}
+  try{await loadAll();note='';synced=true}catch(e){note=books.length?'Sem internet agora: mostrando o que estava salvo neste aparelho.':'Não consegui abrir seus livros. Confira a internet e abra o app de novo.'}
   ready=true;render();allPaths().forEach(p=>{if(!urlCache.has(p))wantUrl(p)})}
 render();
 (async()=>{
@@ -948,7 +1094,10 @@ render();
   window.addEventListener('online',()=>{if(uid)loadAll().then(()=>{note='';soft()}).catch(()=>{})});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&uid&&!['add','edit'].includes(st.view))loadAll().then(soft).catch(()=>{})});
 })();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){const hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
+  // quando chega uma versão nova do app, recarrega uma vez (se ela não estiver digitando)
+  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||reloaded)return;reloaded=true;
+    const doIt=()=>{if(['add','edit'].includes(st.view)||!sheet.hidden){setTimeout(doIt,4000);return}location.reload()};doIt()})}
 }
 </script>
 </body>
